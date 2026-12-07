@@ -30,14 +30,6 @@ private theorem pow_nonneg_int (x : Int) (hx : 0 ≤ x) : ∀ k : Nat, 0 ≤ x ^
     rw [h]
     exact Int.mul_nonneg ih hx
 
-private theorem pow_pos_nat (a : Nat) (ha : 0 < a) : ∀ k : Nat, 0 < a ^ k
-  | 0 => by simp
-  | k + 1 => by
-    have ih := pow_pos_nat a ha k
-    have h : a ^ (k + 1) = a ^ k * a := by grind
-    rw [h]
-    exact Nat.mul_pos ih ha
-
 private theorem pow_lt_pow_nat (a b : Nat) (hab : a < b) : ∀ k : Nat, 1 ≤ k → a ^ k < b ^ k
   | 0, hk => by omega
   | 1, _ => by simp only [Nat.pow_one]; exact hab
@@ -55,10 +47,6 @@ private theorem pow_lt_pow_nat (a b : Nat) (hab : a < b) : ∀ k : Nat, 1 ≤ k 
 def fact : Nat → Nat
   | 0 => 1
   | n + 1 => (n + 1) * fact n
-
-private theorem fact_pos : ∀ n : Nat, 0 < fact n
-  | 0 => by decide
-  | n + 1 => Nat.mul_pos (by omega) (fact_pos n)
 
 private theorem fact_pos_eq : ∀ m : Nat, 1 ≤ m → fact m = m * fact (m - 1)
   | 0, h => by omega
@@ -108,9 +96,9 @@ theorem gautschi_taylor_linear_vanish_iff (p d a : Int) (hp : 0 < p) (hpd : p < 
       have : p - 2 * a = 0 := by omega
       rw [this]; grind
 
-/-- Theorem 2.1(a3): Exact strict positivity of the leading O(x^-2) Gautschi-Kershaw deficit
-    coefficient s*(1-s)*(2-s)/24 in cleared integer form p*(d - p)*(2*d - p) > 0 for 0 < p < d,
-    together with the s = 1/2 exact value 3/8 (cleared: 1*1*3 = 3, 24*8 = 192 -> 1/64). -/
+/-- Theorem 2.1(a3): Exact strict positivity and upper bound 0 < p*(d - p)*(2*d - p) < 2*d^3
+    for the cleared leading O(x^-2) Gautschi-Kershaw deficit coefficient s*(1-s)*(2-s)/24
+    across every s = p/d in (0, 1). -/
 theorem gautschi_leading_quadratic_deficit_pos (p d : Int) (hp : 0 < p) (hpd : p < d) :
     0 < p * (d - p) * (2 * d - p) ∧
     p * (d - p) * (2 * d - p) < 2 * d ^ 3 := by
@@ -157,15 +145,20 @@ theorem bernoulli_convex_power_induction (r : Int) (hr : 0 ≤ r) :
       Int.mul_pos (by omega) (Int.mul_pos hrpos hrpos)
     omega
 
-/-- Theorem 2.1(c): Exact shift ordering s/2 < s < (s+1)/2 for s in (0, 1) (when s < 1/2,
-    s < (s+1)/2 strictly separates Wendel's CM ceiling from Kershaw's pointwise shift)
-    and exact midpoint identity (s/2 + s)/2 = 3s/4. -/
+/-- Theorem 2.1(c): Exact cleared-integer certification of the Kershaw shift sandwich
+    s/2 < alpha_K(s) = sqrt(s + 1/4) - 1/2 < s < (s + 1)/2 for every s = p/d in (0, 1),
+    via (p + d)^2 < 4*p*d + d^2 < (2*p + d)^2, proving why Kershaw's tighter pointwise upper
+    shift alpha_K(s) strictly violates the alpha >= s complete-monotonicity threshold. -/
 theorem gautschi_shift_threshold_ordering (p d : Int) (hp : 0 < p) (hpd : p < d) :
     p < 2 * p ∧
     2 * p < d + p ∧
-    (d < 2 * p → d + p < 4 * p) ∧
-    (d - p) * (p + d) - 2 * p * (d - p) = (d - p) ^ 2 := by
-  exact ⟨by omega, by omega, fun h => by omega, by grind⟩
+    (p + d) ^ 2 < 4 * p * d + d ^ 2 ∧
+    4 * p * d + d ^ 2 < (2 * p + d) ^ 2 := by
+  have h1 : (4 * p * d + d ^ 2) - (p + d) ^ 2 = p * (2 * d - p) := by grind
+  have h2 : (2 * p + d) ^ 2 - (4 * p * d + d ^ 2) = 4 * (p * p) := by grind
+  have hp1 : 0 < p * (2 * d - p) := Int.mul_pos hp (by omega)
+  have hp2 : 0 < p * p := Int.mul_pos hp hp
+  exact ⟨by omega, by omega, by omega, by omega⟩
 
 /-! ### Section 3: All-Step (m, k) Polygamma Turan-Hankel Complete Monotonicity & Single-Crossing Laws -/
 
@@ -571,7 +564,8 @@ theorem wallis_sqrt_step_and_gap_identity (n : Nat) :
 
 /-- Theorem 5.1(b): Exact 1-step AGM inequality (a_1 + b_1)^2 - 4*a_1*b_1 = (a_1 - b_1)^2 >= 0
     in square-root coordinates (u = sqrt(a), v = sqrt(b), giving exact gap (u - v)^4 / 4),
-    plus exact symmetric O(eps^4) Taylor half-gaps 21/1024 - 20/1024 = 1/1024 and 22/1024 - 21/1024 = 1/1024. -/
+    plus exact symmetric O(eps^4) Taylor half-gap numerators reflecting the -20/1024, -21/1024,
+    and -22/1024 coefficients of a_2, AGM(1, 1 - eps), and b_2. -/
 theorem agm_one_step_sandwich_and_order4_gap (u v : Int) :
     let a1_2 := u ^ 2 + v ^ 2
     let b1_2 := 2 * u * v
@@ -653,21 +647,25 @@ theorem harmonic_telescoping_step_induction (f : Nat → Int) :
       omega
 
 /-- Theorem 6.1(c): Exact cleared-denominator sandwich width and x = 0 (u = 1/2) enclosure:
-    1/(24*u^2) - 1/(24*u^2 + 21/5) = 21 / (24*u^2*(120*u^2 + 21)) > 0 for all u > 0,
-    and at x = 0 (u = 1/2): 5/51 < 1/6 with exact gap 7/102. -/
+    for u = uNum/uDen > 0, 1/(24*u^2) - 1/(24*u^2 + 21/5) = 21*uDen^4 / (A*(5*A + 21*uDen^2)) > 0
+    with A = 24*uNum^2, and at x = 0 (u = 1/2): 5/51 < 1/6 with exact gap 7/102 (21/306). -/
 theorem digamma_pade_sandwich_width_pos (uNum uDen : Int) (hu : 0 < uNum) (hd : 0 < uDen) :
     let A := 24 * uNum ^ 2
-    let B := 5 * uDen ^ 2
-    (5 * A + 21 * uDen ^ 2) - 5 * A = 21 * uDen ^ 2 ∧
-    0 < A ∧ 0 < B ∧ 0 < 21 * uDen ^ 2 ∧
+    uDen ^ 2 * (5 * A + 21 * uDen ^ 2) - 5 * uDen ^ 2 * A = 21 * uDen ^ 4 ∧
+    0 < A * (5 * A + 21 * uDen ^ 2) ∧
+    0 < 21 * uDen ^ 4 ∧
     (5 * 6 < 1 * 51 ∧ 51 - 30 = 21) := by
-  intro A B
+  intro A
   have hu2 : 0 < uNum ^ 2 := by
     have : uNum ^ 2 = uNum * uNum := by grind
     rw [this]; exact Int.mul_pos hu hu
   have hd2 : 0 < uDen ^ 2 := by
     have : uDen ^ 2 = uDen * uDen := by grind
     rw [this]; exact Int.mul_pos hd hd
-  exact ⟨by grind, by omega, by omega, by omega, ⟨by decide, rfl⟩⟩
+  have hd4 : 0 < uDen ^ 4 := by
+    have : uDen ^ 4 = uDen ^ 2 * uDen ^ 2 := by grind
+    rw [this]; exact Int.mul_pos hd2 hd2
+  have hden : 0 < A * (5 * A + 21 * uDen ^ 2) := Int.mul_pos (by omega) (by omega)
+  exact ⟨by grind, hden, by omega, ⟨by decide, rfl⟩⟩
 
 end SpecialFunctionMonotonicity

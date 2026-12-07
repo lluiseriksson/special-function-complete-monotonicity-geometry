@@ -71,7 +71,7 @@ All theorems treat real arguments ($x > 0$ or $x \ge 0$, $s, k \in (0, 1)$, $n \
 
 \section{Gautschi--Kershaw--Wendel Complete Monotonicity Thresholds}\label{sec:gautschi}
 
-Classical bounds of Wendel~\cite{Wendel1948}, Gautschi~\cite{Gautschi1959}, and Kershaw~\cite{Kershaw1983} bracket $\Gamma(x+1)/\Gamma(x+s)$ by shifted powers $(x + \alpha)^{1-s}$, and complete monotonicity of related gamma ratios was investigated by Bustoz--Ismail~\cite{BustozIsmail1986}, Alzer~\cite{Alzer1997}, Elezovi\'c--Giordano--Pe\v{c}ari\'c~\cite{EGP2000}, and Qi~\cite{Qi2010}. Theorem~\ref{thm:gautschi} isolates the exact hyperbolic and weighted AM--GM factorizations of the Binet--Laplace kernel $K_{s,\alpha}(t)$, yielding two-line necessary and sufficient proofs of both sharp complete-monotonicity thresholds on $(0, \infty)$.
+Classical bounds of Wendel~\cite{Wendel1948}, Gautschi~\cite{Gautschi1959}, and Kershaw~\cite{Kershaw1983} bracket $\Gamma(x+1)/\Gamma(x+s)$ by shifted powers $(x + \alpha)^{1-s}$, and sharp complete-monotonicity shift characterizations for log-gamma ratios were developed by Bustoz--Ismail~\cite{BustozIsmail1986}, Alzer~\cite{Alzer1997}, Elezovi\'c--Giordano--Pe\v{c}ari\'c~\cite{EGP2000}, and Qi~\cite{Qi2010}. Theorem~\ref{thm:gautschi} unifies these sharp thresholds through two-line hyperbolic power-series and weighted AM--GM factorizations of the Binet--Laplace kernel $K_{s,\alpha}(t)$ on $(0, \infty)$.
 
 \begin{theorem}[Gautschi--Kershaw--Wendel Complete Monotonicity Dichotomy]\label{thm:gautschi}
 Fix $s \in (0, 1)$ and $\alpha \ge 0$. For every $x > 0$, define
@@ -94,28 +94,28 @@ Fix $s \in (0, 1)$ and $\alpha \ge 0$. For every $x > 0$, define
     \begin{equation}\label{eq:gautschi-upper-amgm}
         -K_{s, s}(t) = \frac{e^{-st}}{1 - e^{-t}}\Bigl[s + (1 - s)e^{-t} - e^{-(1 - s)t}\Bigr] \;>\; 0 \qquad (\forall\, t > 0),
     \end{equation}
-    yielding $\frac{\Gamma(x+1)}{\Gamma(x+s)} < (x + s)^{1-s}$ on $(0, \infty)$ (strictly improving Gautschi's classical upper shift $\alpha = 1$) and explaining why Kershaw's tighter pointwise upper shift $\alpha_K(s) := \sqrt{s + \frac{1}{4}} - \frac{1}{2} \in (\frac{s}{2}, s)$~\cite{Kershaw1983} fails complete monotonicity on $(0, \infty)$ for every $s \in (0, 1)$, whereas $\alpha = s$ is the exact sharp upper CM threshold.
+    yielding Wendel's classical upper bound $\frac{\Gamma(x+1)}{\Gamma(x+s)} < (x + s)^{1-s}$ on $(0, \infty)$~\cite{Wendel1948} (strictly improving Gautschi's upper shift $\alpha = 1$) and explaining why Kershaw's tighter pointwise upper shift $\alpha_K(s) := \sqrt{s + \frac{1}{4}} - \frac{1}{2} \in (\frac{s}{2}, s)$~\cite{Kershaw1983} fails complete monotonicity on $(0, \infty)$ for every $s \in (0, 1)$, whereas $\alpha = s$ is the exact sharp upper CM threshold.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\textbf{Part (a).} By Gauss's integral representations $\psi(y) = \int_0^\infty (\frac{e^{-t}}{t} - \frac{e^{-yt}}{1 - e^{-t}})\,dt$ and $\ln(x + \alpha) = \int_0^\infty t^{-1}(e^{-t} - e^{-(x+\alpha)t})\,dt$~\cite{AAR1999}, integrating $\psi(x + u)$ over $u \in [s, 1]$ gives
+\textbf{Part (a).} By Gauss's integral representations $\psi(y) = \int_0^\infty (\frac{e^{-t}}{t} - \frac{e^{-yt}}{1 - e^{-t}})\,dt$ and $\ln(x + \alpha) = \int_0^\infty t^{-1}(e^{-t} - e^{-(x+\alpha)t})\,dt$~\cite{AAR1999}, integrating $\psi(x + u)$ over $u \in [s, 1]$ and applying Fubini's theorem (justified by $L^1$ integrability on $[s, 1] \times (0, \infty)$) gives
 \[
     \ln\frac{\Gamma(x+1)}{\Gamma(x+s)} = \int_0^\infty \frac{1}{t}\left[(1 - s)e^{-t} - \frac{e^{-(x+s)t} - e^{-(x+1)t}}{1 - e^{-t}}\right] dt.
 \]
 Subtracting $(1 - s)\ln(x + \alpha)$ cancels $(1-s)e^{-t}$ and produces $\Delta_{s,\alpha}(x) = \int_0^\infty \frac{e^{-xt}}{t}\bigl[(1-s)e^{-\alpha t} - \frac{e^{-st} - e^{-t}}{1 - e^{-t}}\bigr]\,dt$. Factoring $1 - e^{-t} = 2e^{-t/2}\sinh(t/2)$ and $e^{-st} - e^{-t} = 2e^{-(1+s)t/2}\sinh((1-s)t/2)$ cancels $2e^{-t/2}$ and yields~\eqref{eq:gautschi-kernel}.
 
-\textbf{Part (b).} Expanding $K_{s,\alpha}(t)$ around $t = 0$ gives $K_{s,\alpha}(t) = (1 - s)(\frac{s}{2} - \alpha)t + O(t^2)$ (\code{gautschi_taylor_linear_vanish_iff}). If $\alpha > \frac{s}{2}$, then $K_{s,\alpha}(t) < 0$ for sufficiently small $t > 0$, so by uniqueness of Laplace transforms and the Bernstein--Widder theorem~\cite{Bernstein1928,Widder1941}, $\Delta_{s,\alpha}$ cannot be completely monotonic on $(0, \infty)$. Conversely, at $\alpha = \frac{s}{2}$,
+\textbf{Part (b).} Note that $\lim_{x\to\infty}\Delta_{s,\alpha}(x) = 0$ (excluding any point mass at $t = 0$ in a Bernstein--Widder representing measure) and $t \mapsto e^{-xt}K_{s,\alpha}(t)/t \in L^1(0, \infty)$ for every $x > 0$ since $K_{s,\alpha}(t) = O(t)$ as $t \to 0^+$. Expanding $K_{s,\alpha}(t)$ around $t = 0$ gives $K_{s,\alpha}(t) = (1 - s)(\frac{s}{2} - \alpha)t + O(t^2)$ (\code{gautschi_taylor_linear_vanish_iff}). If $\alpha > \frac{s}{2}$, then $K_{s,\alpha}(t) < 0$ for sufficiently small $t > 0$, so by uniqueness of Laplace transforms and the Bernstein--Widder theorem~\cite{Bernstein1928,Widder1941}, $\Delta_{s,\alpha}$ cannot be completely monotonic on $(0, \infty)$. Conversely, at $\alpha = \frac{s}{2}$,
 \[
     K_{s, s/2}(t) = \frac{e^{-st/2}}{\sinh(t/2)}\Bigl[(1 - s)\sinh(t/2) - \sinh\bigl((1 - s)t/2\bigr)\Bigr],
 \]
 whose Maclaurin series in $t/2$ is~\eqref{eq:gautschi-lower-series}; every $k \ge 1$ coefficient is strictly positive since $0 < 1 - s < 1$ (\code{gautschi_sinh_power_coeff_pos}). For any $0 \le \alpha \le \frac{s}{2}$, $K_{s,\alpha}(t) \ge K_{s, s/2}(t) > 0$ for all $t > 0$, so $\Delta_{s,\alpha}$ is strictly CM. The $k = 1$ term of~\eqref{eq:gautschi-lower-series} gives $K_{s, s/2}(t) = \frac{s(1-s)(2-s)}{24}t^2 + O(t^3)$ (\code{gautschi_leading_quadratic_deficit_pos}), whose Laplace transform $\int_0^\infty t e^{-xt}\,dt = x^{-2}$ yields the stated leading deficit.
 
-\textbf{Part (c).} As $t \to \infty$, $K_{s,\alpha}(t) = (1 - s)e^{-\alpha t} - e^{-st} + O(e^{-(1+s)t})$. If $0 \le \alpha < s$, then $K_{s,\alpha}(t) > 0$ for all sufficiently large $t$, so $-\Delta_{s,\alpha}$ cannot be completely monotonic on $(0, \infty)$. Conversely, at $\alpha = s$,
+\textbf{Part (c).} As $t \to \infty$, $\frac{e^{-st} - e^{-t}}{1 - e^{-t}} = e^{-st} - e^{-t} + O(e^{-(1+s)t})$, so $K_{s,\alpha}(t) = (1 - s)e^{-\alpha t} - e^{-st} + e^{-t} + O(e^{-(1+s)t}) = (1 - s)e^{-\alpha t} - e^{-st} + O(e^{-t})$. If $0 \le \alpha < s$, then $K_{s,\alpha}(t) > 0$ for all sufficiently large $t$ (since $\alpha < s < 1$), so $-\Delta_{s,\alpha}$ cannot be completely monotonic on $(0, \infty)$. Conversely, at $\alpha = s$,
 \[
     -K_{s, s}(t) = \frac{e^{-st} - e^{-t} - (1 - s)e^{-st}(1 - e^{-t})}{1 - e^{-t}} = \frac{e^{-st}}{1 - e^{-t}}\Bigl[s\cdot 1 + (1 - s)e^{-t} - 1^s (e^{-t})^{1-s}\Bigr] \;>\; 0
 \]
-for all $t > 0$ by strict weighted AM--GM (strict convexity of $z \mapsto e^z$, with discrete Bernoulli convexity formalized in \code{bernoulli_convex_power_induction}). For every $\alpha \ge s$, $-K_{s,\alpha}(t) \ge -K_{s,s}(t) > 0$ for all $t > 0$, proving strict complete monotonicity of $-\Delta_{s,\alpha}$. Since $(\frac{s+1}{2})^2 < s + \frac{1}{4} < (s + \frac{1}{2})^2$ on $(0, 1)$ implies $\frac{s}{2} < \alpha_K(s) < s$, Kershaw's pointwise upper shift $\alpha_K(s)$ violates the $\alpha \ge s$ threshold (while $\frac{s}{2} < s < \frac{s+1}{2}$ is recorded in \code{gautschi_shift_threshold_ordering}).
+for all $t > 0$ by strict weighted AM--GM (strict convexity of $z \mapsto e^z$, with discrete Bernoulli convexity formalized in \code{bernoulli_convex_power_induction}). For every $\alpha \ge s$, $-K_{s,\alpha}(t) \ge -K_{s,s}(t) > 0$ for all $t > 0$, proving strict complete monotonicity of $-\Delta_{s,\alpha}$. Since $(\frac{s+1}{2})^2 < s + \frac{1}{4} < (s + \frac{1}{2})^2$ on $(0, 1)$ implies $\frac{s}{2} < \alpha_K(s) < s$ (certified in \code{gautschi_shift_threshold_ordering}), Kershaw's pointwise upper shift $\alpha_K(s)$ strictly violates the $\alpha \ge s$ threshold.
 \end{proof}
 
 \section{All-Step Polygamma Tur\'an--Hankel Complete Monotonicity}\label{sec:polygamma}
@@ -181,7 +181,7 @@ Binet's first formula~\cite{Binet1839} expresses the Stirling remainder $\mu(x) 
 \begin{equation}\label{eq:binet-kernel}
     \phi(t) := \frac{1}{t}\left(\frac{1}{e^t - 1} - \frac{1}{t} + \frac{1}{2}\right) = \frac{1}{t^2}\left(\frac{t}{2}\coth\frac{t}{2} - 1\right) = 2\sum_{n=1}^\infty \frac{1}{t^2 + 4\pi^2 n^2} \;>\; 0 \qquad (t > 0).
 \end{equation}
-Theorem~\ref{thm:binet} pairs an exact sum-of-squares Jensen variance-deficit identity on the Basel partial-fraction series~\eqref{eq:binet-kernel} with an elementary all-$x > 0$ rational Pad\'e sandwich that strictly sharpens Robbins' classical bounds $\frac{1}{12x+1} < \mu(x) < \frac{1}{12x}$~\cite{Robbins1955} on both sides for every $x \ge 1$ while reducing asymptotic error from $O(x^{-2})$ to $O(x^{-5})$ and $O(x^{-7})$.
+Theorem~\ref{thm:binet} pairs an exact sum-of-squares Jensen variance-deficit identity on the Basel partial-fraction series~\eqref{eq:binet-kernel} with an elementary all-$x > 0$ second-derivative telescoping proof of the 2nd and 3rd convergents of Stieltjes' continued fraction for $\mu(x)$~\cite{Stieltjes1889}—which strictly sharpen Robbins' classical bounds $\frac{1}{12x+1} < \mu(x) < \frac{1}{12x}$~\cite{Robbins1955} on both sides for every $x \ge 1$ while reducing asymptotic error from $O(x^{-2})$ to $O(x^{-5})$ and $O(x^{-7})$—alongside the classical complete monotonicity of signed Bernoulli remainders~\cite{Alzer1997}.
 
 \begin{theorem}[Binet--Stirling Variance-Deficit Identity and $O(x^{-5})$--$O(x^{-7})$ Pad\'e Sandwich]\label{thm:binet}
 Let $x > 0$ and $t > 0$.
@@ -232,9 +232,9 @@ and all-positive degree-8 numerators
     P_{\mathrm{hi}}(x) &= 218491x^8 + 873964x^7 + 1508857x^6 + 1467697x^5 + 928795x^4 \\
                        &\quad + 431053x^3 + 153237x^2 + 36666x + 8586.
 \end{align*}
-Every coefficient in both degree-8 numerators and every factor in both denominators is strictly positive for all $x > 0$ (\code{stirling_pade_lower_d2_pos}, \code{stirling_pade_upper_d2_pos}). Since $\delta_{\mathrm{lo}}(\infty) = \delta_{\mathrm{lo}}'(\infty) = 0$ and $\delta_{\mathrm{lo}}'' > 0$, we obtain $\delta_{\mathrm{lo}}'(x) < 0$ and hence $\delta_{\mathrm{lo}}(x) > 0$ for all $x > 0$ (and identically $\delta_{\mathrm{hi}}(x) > 0$). Telescoping $r(x) = \sum_{j=0}^\infty \delta(x + j) > 0$ (\code{harmonic_telescoping_step_induction}) proves~\eqref{eq:stirling-pade} for all $x > 0$. For $x \ge 1$, the strict ordering $\frac{1}{12x+1} < g_{\mathrm{lo}}(x) < g_{\mathrm{hi}}(x) < \frac{1}{12x}$ follows from the positive cleared differences $5x - 2 > 0$, $106 > 0$, and $84x > 0$ (\code{stirling_pade_bounds_ordering}).
+Every coefficient in both degree-8 numerators and every factor in both denominators is strictly positive for all $x > 0$ (\code{stirling_pade_lower_d2_pos}, \code{stirling_pade_upper_d2_pos}). Since $\delta_{\mathrm{lo}}(x) = O(x^{-6})$ and $\delta_{\mathrm{hi}}(x) = O(x^{-8})$ as $x \to \infty$, we have $\delta_{\mathrm{lo}}(\infty) = \delta_{\mathrm{lo}}'(\infty) = 0$ and $\delta_{\mathrm{hi}}(\infty) = \delta_{\mathrm{hi}}'(\infty) = 0$, so $\delta_{\mathrm{lo}}'', \delta_{\mathrm{hi}}'' > 0$ implies $\delta_{\mathrm{lo}}', \delta_{\mathrm{hi}}' < 0$ and hence $\delta_{\mathrm{lo}}(x), \delta_{\mathrm{hi}}(x) > 0$ for all $x > 0$. Telescoping $r(x) = \sum_{j=0}^\infty \delta(x + j) > 0$ (\code{harmonic_telescoping_step_induction}) proves~\eqref{eq:stirling-pade} for all $x > 0$. For $x \ge 1$, the strict ordering $\frac{1}{12x+1} < g_{\mathrm{lo}}(x) < g_{\mathrm{hi}}(x) < \frac{1}{12x}$ follows from the positive cleared differences $5x - 2 > 0$, $106 > 0$, and $84x > 0$ (\code{stirling_pade_bounds_ordering}).
 
-\textbf{Part (c).} Applying the exact geometric alternation identity $\frac{1}{t^2 + A} = \sum_{j=0}^{M-1} \frac{(-1)^j t^{2j}}{A^{j+1}} + \frac{(-1)^M t^{2M}}{A^M(t^2 + A)}$ (certified in \code{bernoulli_partial_fraction_alternation_step}) to each term $A = 4\pi^2 n^2$ of~\eqref{eq:binet-kernel}, using $2\sum_{n=1}^\infty (4\pi^2 n^2)^{-k} = (-1)^{k-1}\frac{B_{2k}}{(2k)!}$ and $\int_0^\infty t^{2k-2} e^{-xt}\,dt = \frac{(2k-2)!}{x^{2k-1}}$, directly yields~\eqref{eq:stirling-bernoulli}.
+\textbf{Part (c).} Applying the exact geometric alternation identity $\frac{1}{t^2 + A} = \sum_{j=0}^{M-1} \frac{(-1)^j t^{2j}}{A^{j+1}} + \frac{(-1)^M t^{2M}}{A^M(t^2 + A)}$ (certified in \code{bernoulli_partial_fraction_alternation_step}) to each term $A = 4\pi^2 n^2$ of~\eqref{eq:binet-kernel}, exchanging summation and integration by Tonelli's theorem on the nonnegative remainder terms, and using $2\sum_{n=1}^\infty (4\pi^2 n^2)^{-k} = (-1)^{k-1}\frac{B_{2k}}{(2k)!}$ with $\int_0^\infty t^{2k-2} e^{-xt}\,dt = \frac{(2k-2)!}{x^{2k-1}}$, directly yields~\eqref{eq:stirling-bernoulli} (cf.~\cite{Alzer1997}).
 \end{proof}
 
 \begin{figure}[t]
@@ -317,7 +317,7 @@ Every coefficient in both degree-8 numerators and every factor in both denominat
 
 \section{Exact \texorpdfstring{$O(n^{-3})$}{O(n-3)} Three-Tier Wallis and Complete Elliptic \texorpdfstring{$K(k)$}{K(k)} Sandwiches}\label{sec:wallis}
 
-Classical bounds for the Wallis ratio $W_n := \frac{(2n-1)!!}{(2n)!!}$ were established by Kazarinoff~\cite{Kazarinoff1956}, Gurland~\cite{Gurland1956}, and Chen--Qi~\cite{ChenQi2005} (who proved $\frac{1}{\sqrt{\pi(n + 4/\pi - 1)}} < W_n \le \frac{1}{\sqrt{\pi(n + 1/4)}}$ for $n \ge 1$). Theorem~\ref{thm:wallis} sharpens the squared Wallis ratio $w_n = W_n^2$ to an explicit three-tier $O(n^{-3})$ sandwich valid for every $n \ge 0$ via four one-line signed polynomial step identities, and combines the resulting power series with Gauss's AGM~\cite{Carlson1966,BorweinBorwein1987,AlzerQiu2004} to bracket $K(k)$ uniformly across all $k \in (0, 1)$.
+Classical bounds for the Wallis ratio $W_n := \frac{(2n-1)!!}{(2n)!!}$ were established by Kazarinoff~\cite{Kazarinoff1956}, Gurland~\cite{Gurland1956}, and Chen--Qi~\cite{ChenQi2005} (who proved $\frac{1}{\sqrt{\pi(n + 4/\pi - 1)}} \le W_n < \frac{1}{\sqrt{\pi(n + 1/4)}}$ for $n \ge 1$, with equality on the left at $n = 1$). Theorem~\ref{thm:wallis} sharpens the squared Wallis ratio $w_n = W_n^2$ to an explicit three-tier $O(n^{-3})$ sandwich valid for every $n \ge 0$ via four one-line signed polynomial step identities, and combines the resulting power series with Gauss's AGM~\cite{Carlson1966,BorweinBorwein1987,AlzerQiu2004} to bracket $K(k)$ uniformly across all $k \in (0, 1)$.
 
 \begin{theorem}[Three-Tier $O(n^{-3})$ Wallis-Ratio and Complete Elliptic $K(k)$ Sandwiches]\label{thm:wallis}
 Let $w_n := \bigl(\frac{(2n-1)!!}{(2n)!!}\bigr)^2$ ($w_0 := 1$).
@@ -354,7 +354,7 @@ where $f_d(n) := n + \frac{1}{4} + \frac{1}{32n + d}$ (all four cleared-integer 
 \[
     K(k) \;<\; \frac{\pi}{2} + \frac{1}{2}\sum_{n=1}^\infty \frac{k^{2n}}{n + \frac{1}{4}} = \frac{\pi}{2} - 2 + 2\sum_{n=0}^\infty \frac{k^{2n}}{4n + 1} = \frac{\pi}{2} - 2 + 2\int_0^1 \frac{du}{1 - k^2 u^4} = U_W(k),
 \]
-using partial fractions $\frac{2}{1 - k^2 u^4} = \frac{1}{1 - k u^2} + \frac{1}{1 + k u^2}$. As $k \to 1^-$, $1 - \sqrt{k} = \frac{1 - k}{1 + \sqrt{k}} \sim \frac{1 - k}{2}$ yields $U_W(k) = \frac{1}{2}\ln\frac{1}{1-k} + \ln 2 + \frac{3\pi}{4} - 2 + o(1)$, whereas $K(k) = \frac{1}{2}\ln\frac{1}{1-k} + \frac{3}{2}\ln 2 + o(1)$~\cite{BorweinBorwein1987} and $U_{\mathrm{AGM}}(k) \sim \frac{\pi}{2^{7/8}}(1 - k)^{-1/8} \to \infty$ algebraically faster than $\ln\frac{1}{1-k}$.
+using partial fractions $\frac{2}{1 - k^2 u^4} = \frac{1}{1 - k u^2} + \frac{1}{1 + k u^2}$. As $k \to 1^-$, $1 - \sqrt{k} = \frac{1 - k}{1 + \sqrt{k}} \sim \frac{1 - k}{2}$ yields $U_W(k) = \frac{1}{2}\ln\frac{1}{1-k} + \ln 2 + \frac{3\pi}{4} - 2 + o(1)$, whereas $K(k) = \frac{1}{2}\ln\frac{1}{1-k} + \frac{3}{2}\ln 2 + o(1)$~\cite{BorweinBorwein1987} and $U_{\mathrm{AGM}}(k) \sim \frac{\pi}{2^{5/8}}(1 - k)^{-1/8} \to \infty$ algebraically faster than $\ln\frac{1}{1-k}$.
 \end{proof}
 
 \section{Digamma--Harmonic Complete Monotonicity and \texorpdfstring{$O(x^{-6})$}{O(x-6)} Pad\'e Bounds}\label{sec:digamma}
@@ -366,7 +366,7 @@ Let $u(x) := x + \frac{1}{2}$ for $x \ge 0$.
 \begin{enumerate}
     \item[\textnormal{(a)}] \emph{Exact complete monotonicity via positive series kernel.} Both $\psi(x + 1) - \ln(x + \frac{1}{2})$ and its second-order upper residual
     \begin{equation}\label{eq:digamma-cm}
-        \frac{1}{24\bigl(x + \frac{1}{2}\bigr)^2} - \left[\psi(x + 1) - \ln\!\left(x + \frac{1}{2}\right)\right] = \int_0^\infty e^{-xt}\,\frac{e^{-t/2}\bigl((t^2 - 24)\sinh(t/2) + 12t\bigr)}{48 t\sinh(t/2)}\,dt
+        \frac{1}{24\bigl(x + \frac{1}{2}\bigr)^2} - \left[\psi(x + 1) - \ln\!\left(x + \frac{1}{2}\right)\right] = \int_0^\infty e^{-xt}\,\frac{e^{-t/2}\bigl((t^2 - 24)\sinh(t/2) + 12t\bigr)}{24 t\sinh(t/2)}\,dt
     \end{equation}
     are strictly completely monotonic on $(0, \infty)$, with exact positive numerator series
     \[
@@ -447,21 +447,21 @@ Thm.~\ref{thm:binet} &
 \code{stirling_pade_upper_d2_pos},
 \code{stirling_pade_bounds_ordering},
 \code{bernoulli_partial_fraction_alternation_step} &
-\code{verify_theorem_4_1}: Basel variance $\frac{1}{100800}$, $\phi(t) > \frac{5}{60+t^2}$, exact degree-8 all-positive $\delta_{\mathrm{lo}}'', \delta_{\mathrm{hi}}''$ numerators, direct $\mu(x)$ checks ($x\in\{\frac{1}{2},1,2,5\}$), and Bernoulli series. \\[2pt]
+\code{verify_theorem_4_1}: Basel variance $\frac{1}{100800}$, $\phi(t) > \frac{5}{60+t^2}$, exact $P_{\mathrm{lo}}/D_{\mathrm{lo}}, P_{\mathrm{hi}}/D_{\mathrm{hi}}$, asymptotic constants ($\frac{53}{75600}, \frac{13}{35280}, \frac{1}{4200}$), direct $\mu(x)$, and Bernoulli series. \\[2pt]
 Thm.~\ref{thm:wallis} &
 \code{wallis_lower_monotone_step},
 \code{wallis_tight_upper_step_d16},
 \code{wallis_tight_lower_step_d8},
 \code{wallis_sqrt_step_and_gap_identity},
 \code{agm_one_step_sandwich_and_order4_gap} &
-\code{verify_theorem_5_1}: all 4 Wallis step identities, 5-way tier ordering ($n=0\dots 8$), symmetric $\frac{1}{1024}\varepsilon^4$ AGM half-gaps, and direct $K(k)$ bounds ($k\in\{0.1,0.5,0.9,0.99\}$) including $U_W < U_{\mathrm{AGM}}$ crossover. \\[2pt]
+\code{verify_theorem_5_1}: all 4 Wallis step identities, 5-way tier ordering ($n=0\dots 8$), symmetric $\frac{1}{1024}\varepsilon^4$ AGM half-gaps, $k\to 1^-$ asymptotics ($\frac{\pi}{2^{5/8}}$, $\frac{3\pi}{4}-2-\frac{\ln 2}{2}$), and direct $K(k)$ checks. \\[2pt]
 Thm.~\ref{thm:digamma} &
 \code{digamma_upper_kernel_series_coeff_pos},
 \code{digamma_pade_lower_deriv_neg},
 \code{digamma_pade_order6_error_exact},
 \code{harmonic_telescoping_step_induction},
 \code{digamma_pade_sandwich_width_pos} &
-\code{verify_theorem_6_1}: upper kernel Taylor series up to $t^{15}$, exact negative shifted derivative numerator at $y=m+1$, $t^7$ step coefficient $\frac{2071}{134400}$, and direct $\psi(x+1), H_n$ checks ($x=0\dots 10$). \\
+\code{verify_theorem_6_1}: full Eq.~\eqref{eq:digamma-cm} quotient identity, numerator series up to $t^{15}$, exact $S'(y)$ denominator \& shifted numerator, $\frac{2071}{134400}$ and $\frac{2071}{806400}$ constants, and direct $\psi(x+1), H_n$ checks. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -470,7 +470,7 @@ Thm.~\ref{thm:digamma} &
 This work was produced with the assistance of Google Antigravity, which aided in symbolic algebra exploration, adversarial testing, Lean~4 formal proof engineering, zero-float SymPy verification scripting, and LaTeX manuscript preparation. Every mathematical proof, formal Lean~4 certificate, and symbolic check has been independently verified against machine-checked compilers and test suites.
 
 \FloatBarrier
-\begin{thebibliography}{22}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\small
+\begin{thebibliography}{23}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\small
 
 \bibitem{Alzer1997}
 H.~Alzer,
@@ -571,6 +571,11 @@ Amer.\ Math.\ Monthly \textbf{62}(1), 26--29 (1955).
 R.~L.~Schilling, R.~Song, and Z.~Vondra\v{c}ek,
 \textit{Bernstein Functions: Theory and Applications}, 2nd ed.,
 De Gruyter Studies in Mathematics, Vol.\ 37, Walter de Gruyter, Berlin (2012).
+
+\bibitem{Stieltjes1889}
+T.-J.~Stieltjes,
+\textit{Sur le d\'eveloppement de $\log\Gamma(a)$},
+J.\ Math.\ Pures Appl.\ (4e s\'erie) \textbf{5}, 425--444 (1889).
 
 \bibitem{Wendel1948}
 J.~G.~Wendel,

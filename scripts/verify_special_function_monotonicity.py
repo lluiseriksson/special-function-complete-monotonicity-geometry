@@ -156,23 +156,21 @@ def verify_theorem_3_1() -> dict[str, str]:
             assert spread == Rational((m + k) ** 2, m * (m + 2 * k))
             assert bool(spread > 1)
 
-            # Exact Beta orthogonality of single-crossing kernel Phi_c(v)
-            if m <= 2 and k <= 2:
-                phi_c0 = v**k * (1 - v) ** k - c_zero * (v ** (2 * k) + (1 - v) ** (2 * k)) / 2
-                phi_cinf = v**k * (1 - v) ** k - c_inf * (v ** (2 * k) + (1 - v) ** (2 * k)) / 2
-                assert simplify(sp.integrate(v**m * (1 - v) ** m * phi_c0, (v, 0, 1))) == 0
-                assert simplify(sp.integrate(v ** (m - 1) * (1 - v) ** (m - 1) * phi_cinf, (v, 0, 1))) == 0
+            # Exact Beta orthogonality of single-crossing kernel Phi_c(v) for all m, k in 1..3
+            phi_c0 = v**k * (1 - v) ** k - c_zero * (v ** (2 * k) + (1 - v) ** (2 * k)) / 2
+            phi_cinf = v**k * (1 - v) ** k - c_inf * (v ** (2 * k) + (1 - v) ** (2 * k)) / 2
+            assert simplify(sp.integrate(v**m * (1 - v) ** m * phi_c0, (v, 0, 1))) == 0
+            assert simplify(sp.integrate(v ** (m - 1) * (1 - v) ** (m - 1) * phi_cinf, (v, 0, 1))) == 0
 
-            # Direct polygamma ratio check at x in {1/2, 1, 2}
-            if k <= 2:
-                for xv in (Rational(1, 2), Integer(1), Integer(2)):
-                    pm = (-1) ** (m + 1) * polygamma(m, xv)
-                    pmk = (-1) ** (m + k + 1) * polygamma(m + k, xv)
-                    pm2k = (-1) ** (m + 2 * k + 1) * polygamma(m + 2 * k, xv)
-                    ratio = pmk**2 / (pm * pm2k)
-                    assert bool(c_inf < ratio)
-                    assert bool(ratio < c_zero)
-                    assert bool(pm * pm2k - pmk**2 > 0)
+            # Direct polygamma ratio check at x in {1/2, 1, 2} for all m, k in 1..3
+            for xv in (Rational(1, 2), Integer(1), Integer(2)):
+                pm = (-1) ** (m + 1) * polygamma(m, xv)
+                pmk = (-1) ** (m + k + 1) * polygamma(m + k, xv)
+                pm2k = (-1) ** (m + 2 * k + 1) * polygamma(m + 2 * k, xv)
+                ratio = pmk**2 / (pm * pm2k)
+                assert bool(c_inf < ratio)
+                assert bool(ratio < c_zero)
+                assert bool(pm * pm2k - pmk**2 > 0)
 
             if m == 2 and k == 2:
                 captured["c_inf_2_2"] = c_inf
@@ -219,12 +217,23 @@ def verify_theorem_4_1() -> dict[str, str]:
     coeffs_lo = sp.Poly(expand(sp.numer(d2_lo)), x).all_coeffs()
     assert coeffs_lo == [214650000, 858600000, 1324998000, 969894000, 328881600, 42973200, 3110580, 172980, 29791]
     assert all(c > 0 for c in coeffs_lo)
+    D_lo = 2 * x**2 * (x + 1) ** 2 * (30 * x**2 + 1) ** 3 * (30 * x**2 + 60 * x + 31) ** 3
+    assert simplify(sp.denom(d2_lo) - D_lo) == 0
 
     step_hi = (g_hi - g_hi.subs(x, x + 1)) - ((x + Rational(1, 2)) * log(1 + 1 / x) - 1)
     d2_hi = factor(diff(step_hi, x, 2))
     coeffs_hi = sp.Poly(expand(sp.numer(d2_hi)), x).all_coeffs()
     assert coeffs_hi == [218491, 873964, 1508857, 1467697, 928795, 431053, 153237, 36666, 8586]
     assert all(c > 0 for c in coeffs_hi)
+    D_hi = 10 * x**3 * (x + 1) ** 3 * (7 * x**2 + 2) ** 3 * (7 * x**2 + 14 * x + 9) ** 3
+    assert simplify(sp.denom(d2_hi) - D_hi) == 0
+
+    # Verify exact asymptotic leading error constants 53/75600 (O(x^-5)), 13/35280 (O(x^-7)), 1/4200 (Basel)
+    ser_step_lo = series(step_lo.subs(x, 1 / t), t, 0, 7).removeO()
+    assert sp.Poly(ser_step_lo, t).nth(6) / 5 == Rational(53, 75600)
+    ser_step_hi = series(step_hi.subs(x, 1 / t), t, 0, 9).removeO()
+    assert sp.Poly(ser_step_hi, t).nth(8) / 7 == Rational(13, 35280)
+    assert factorial(4) * basel_var == Rational(1, 4200)
 
     # Direct Stirling remainder mu(x) verification at x in {1/2, 1, 2, 5}
     for xv in (Rational(1, 2), Integer(1), Integer(2), Integer(5)):
@@ -260,9 +269,11 @@ def verify_theorem_5_1() -> dict[str, str]:
         of 1/(pi*(n+1/4+1/(32n+8))) < 1/(pi*sqrt((n+1/4)^2+1/16)) < w_n < 1/(pi*(n+1/4+1/(32n+16))) < 1/(pi*(n+1/4))
         across n = 0..8, plus exact difference-of-one-square identity;
     (b) Exact 1-step AGM sandwich (pi/2)*(2/(1+sqrt(k')))^2 < K(k) < (pi/2)*k'^(-1/4)*sqrt(2/(1+k'))
-        with O((1-k')^4) Taylor gap fractions 1/1024 and 2/1024, AND the elementary logarithmic-singularity
-        Wallis upper bound U_W(k) = pi/2 - 2 + (1/(2*sqrt(k)))*ln((1+sqrt(k))/(1-sqrt(k))) + (1/sqrt(k))*atan(sqrt(k)),
-        verifying K(k) < U_W(k) across k in {1/10, 1/2, 9/10, 99/100} and U_W(99/100) < U_AGM(99/100).
+        with symmetric O((1-k')^4) Taylor half-gap fractions 1/1024 on both sides, exact k -> 1^-
+        asymptotic prefactor pi/2^{5/8} for U_AGM(k)*(1-k)^{1/8}, AND the elementary logarithmic-singularity
+        Wallis upper bound U_W(k) = pi/2 - 2 + (1/(2*sqrt(k)))*ln((1+sqrt(k))/(1-sqrt(k))) + (1/sqrt(k))*atan(sqrt(k))
+        matching K(k) within 3*pi/4 - 2 - ln(2)/2 as k -> 1^-, verifying K(k) < U_W(k) across
+        k in {1/10, 1/2, 9/10, 99/100} and U_W(99/100) < U_AGM(99/100).
     """
     n = sp.Symbol("n", integer=True, nonnegative=True)
     eps = sp.Symbol("eps", positive=True)
@@ -332,6 +343,20 @@ def verify_theorem_5_1() -> dict[str, str]:
         if kv == Rational(99, 100):
             assert bool(U_wal < U_agm)
 
+    # Verify exact k -> 1^- asymptotics of U_AGM(k) and U_W(k) - K(k)
+    d = sp.Symbol("d", positive=True)
+    k_near1 = 1 - d
+    kp_near1 = sqrt(1 - k_near1**2)
+    U_agm_near1 = (pi / 2) * kp_near1 ** Rational(-1, 4) * sqrt(2 / (1 + kp_near1))
+    assert simplify(sp.limit(U_agm_near1 * d ** Rational(1, 8), d, 0) - pi / Integer(2) ** Rational(5, 8)) == 0
+    U_wal_near1 = (
+        pi / 2 - 2
+        + (1 / (2 * sqrt(k_near1))) * log((1 + sqrt(k_near1)) / (1 - sqrt(k_near1)))
+        + (1 / sqrt(k_near1)) * atan(sqrt(k_near1))
+    )
+    asymp_gap = simplify(sp.limit(U_wal_near1 - (Rational(1, 2) * log(1 / d) + Rational(3, 2) * log(2)), d, 0))
+    assert simplify(asymp_gap - (Rational(3, 4) * pi - 2 - Rational(1, 2) * log(2))) == 0
+
     assert captured_w4 is not None
     return {
         "w_4": str(captured_w4),
@@ -348,17 +373,21 @@ def verify_theorem_5_1() -> dict[str, str]:
 def verify_theorem_6_1() -> dict[str, str]:
     """
     Verify Theorem 6.1 directly:
-    (a) Exact power-series kernel ((t^2 - 24)*sinh(t/2) + 12*t) with all nonnegative odd coefficients
-        8*(m-1)*(2m+3)/(2^{2m+1}*(2m+1)!) vanishing at m=1 and strictly positive for m >= 2;
-    (b) Exact derivative proof d/dy step_dig_lo(y) < 0 for all y >= 1 (shifted at y = m + 1 with
-        all 5 coefficients strictly negative) and exact O(u^-6) error coefficient 2071/806400;
+    (a) Exact full Laplace-kernel identity t/24 - (1/t - 1/(2*sinh(t/2))) = ((t^2 - 24)*sinh(t/2) + 12*t)/(24*t*sinh(t/2))
+        and numerator Taylor series with all nonnegative odd coefficients 8*(m-1)*(2m+3)/(2^{2m+1}*(2m+1)!)
+        vanishing at m=1 and strictly positive for m >= 2;
+    (b) Exact derivative proof d/dy step_dig_lo(y) < 0 for all y >= 1 (exact factored denominator and
+        shifted numerator at y = m + 1 with all 5 coefficients strictly negative), exact step t^7 coefficient
+        2071/134400, and matching O(u^-6) error coefficient 2071/806400;
     (c) Direct digamma-harmonic sandwich 1/(24*(x+1/2)^2 + 21/5) < psi(x+1) - ln(x+1/2) < 1/(24*(x+1/2)^2)
         across x in {0, 1/2, 1, 2, 5, 10} (including exact harmonic numbers H_n - gamma).
     """
     t, y, m = sp.symbols("t y m", positive=True)
 
-    # (a) Exact Laplace kernel series coefficients for upper digamma complete monotonicity
+    # (a) Exact full quotient identity and Laplace kernel series coefficients for upper digamma CM
     num_dig = (t**2 - 24) * sinh(t / 2) + 12 * t
+    full_kern = t / 24 - (1 / t - 1 / (2 * sinh(t / 2)))
+    assert simplify(sp.ratsimp((full_kern - num_dig / (24 * t * sinh(t / 2))).rewrite(exp))) == 0
     ser_dig = series(num_dig, t, 0, 16).removeO()
     p_dig = sp.Poly(ser_dig, t)
     for k in range(16):
@@ -379,6 +408,8 @@ def verify_theorem_6_1() -> dict[str, str]:
         + 1 / (24 * (y + Rational(1, 2)) ** 2 + Rational(21, 5))
     )
     d_step = factor(diff(step_dig_lo, y))
+    D_dig = 3 * y**2 * (2 * y - 1) * (2 * y + 1) * (40 * y**2 - 40 * y + 17) ** 2 * (40 * y**2 + 40 * y + 17) ** 2
+    assert simplify(sp.denom(d_step) - D_dig) == 0
     shifted_num = expand(sp.numer(d_step).subs(y, m + 1))
     coeffs_dig = sp.Poly(shifted_num, m).all_coeffs()
     assert coeffs_dig == [-3313600, -13254400, -19349840, -12190880, -3032403]
@@ -387,6 +418,7 @@ def verify_theorem_6_1() -> dict[str, str]:
     ser_step = series(step_dig_lo.subs(y, 1 / t), t, 0, 8).removeO()
     t7_coeff = sp.Poly(ser_step, t).nth(7)
     assert t7_coeff == Rational(2071, 134400)
+    assert t7_coeff / 6 == Rational(2071, 806400)
 
     # (c) Direct verification across x in {0, 1/2, 1, 2, 5, 10} and exact harmonic numbers H_n
     captured_lo_x0: sp.Expr | None = None
