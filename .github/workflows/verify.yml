@@ -1,0 +1,40 @@
+name: Verify Special Function Complete Monotonicity
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build Lean 4.36.0 and audit all 26 axioms
+        working-directory: lean
+        run: |
+          lake build SpecialFunctionMonotonicity
+          OUT=$(lake env lean -DwarningAsError=true AuditAxioms.lean 2>&1)
+          echo "$OUT"
+          CNT=$(echo "$OUT" | grep -Ec "depends on axioms:|does not depend on any axioms")
+          test "$CNT" -eq 26
+          ! echo "$OUT" | grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run zero-float AST audit and SymPy pytest suite
+        run: |
+          pip install sympy pytest
+          python scripts/verify_special_function_monotonicity.py
+          pytest -v tests/test_special_function_monotonicity.py

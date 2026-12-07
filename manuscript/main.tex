@@ -1,0 +1,587 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{microtype}
+\usepackage{placeins}
+
+\DeclareUrlCommand{\code}{\ttfamily\small}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\AGM}{\operatorname{AGM}}
+
+\title{{\Large\textbf{Exact Special-Function Inequalities and Complete Monotonicity:}}\\[3pt]
+{\large Gautschi--Kershaw--Wendel Kernel Thresholds, All-Step Polygamma Tur\'an--Hankel Laws,\\
+Binet--Stirling Variance-Deficit and Pad\'e Envelopes, $O(n^{-3})$ Wallis--Elliptic Sandwiches,\\
+and $O(x^{-6})$ Digamma--Harmonic Bounds}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish five exact, non-asymptotic theorems in classical special-function analysis and complete monotonicity unifying Gautschi--Kershaw--Wendel gamma-ratio thresholds, all-step polygamma Tur\'an--Hankel monotonicity, Binet--Stirling variance-deficit and rational Pad\'e envelopes, three-tier $O(n^{-3})$ Wallis--elliptic sandwiches, and $O(x^{-6})$ digamma--harmonic enclosures. First (Theorem~\ref{thm:gautschi}), via the exact Binet--Laplace kernel $K_{s,\alpha}(t) = (1-s)e^{-\alpha t} - e^{-st/2}\sinh((1-s)t/2)/\sinh(t/2)$, we prove that for $s \in (0, 1)$ and $\alpha \ge 0$, the shift $\ln\frac{\Gamma(x+1)}{\Gamma(x+s)} - (1-s)\ln(x + \alpha)$ is strictly completely monotonic on $(0, \infty)$ if and only if $0 \le \alpha \le \frac{s}{2}$ (via a one-line positive hyperbolic power series, with leading deficit $\frac{s(1-s)(2-s)}{24x^2}$), while its negation is strictly completely monotonic if and only if $\alpha \ge s$ (via the one-line weighted AM--GM identity $s + (1-s)e^{-t} - e^{-(1-s)t} > 0$). Second (Theorem~\ref{thm:polygamma}), for every order $m \ge 1$ and step $k \ge 1$, we give a six-line Chebyshev single-crossing convolution proof that $F_{m,k}(x; c) := \psi_{m+k}(x)^2 - c\,\psi_m(x)\psi_{m+2k}(x)$ is strictly completely monotonic on $(0, \infty)$ iff $c \le c_\infty(m, k) := \frac{((m+k-1)!)^2}{(m-1)!(m+2k-1)!}$ and $-F_{m,k}(x; c)$ is strictly completely monotonic iff $c \ge c_0(m, k) := \frac{((m+k)!)^2}{m!(m+2k)!}$, yielding the sharp universal ratio law $c_\infty(m, k) < \frac{\psi_{m+k}(x)^2}{\psi_m(x)\psi_{m+2k}(x)} < c_0(m, k)$ with exact multiplicative spread $1 + \frac{k^2}{m(m+2k)}$. Third (Theorem~\ref{thm:binet}), we prove an exact Basel-measure sum-of-squares Jensen variance-deficit identity for Binet's kernel $\phi(t) - \frac{5}{60+t^2} > 0$ (leading variance $\frac{t^4}{100800}$, Laplace asymptotics $\frac{1}{4200x^5}$), all-order Bernoulli remainder complete monotonicity, and the all-$x > 0$ rational Pad\'e--Stirling sandwich $\frac{5x}{60x^2+2} < \mu(x) < \frac{210x^2+53}{360x(7x^2+2)}$ (strictly sharpening Robbins' bounds on both sides for every $x \ge 1$ with errors $O(x^{-5})$ and $O(x^{-7})$ via all-positive-coefficient degree-8 second-derivative telescoping). Fourth (Theorem~\ref{thm:wallis}), we prove the three-tier $O(n^{-3})$ Wallis sandwich $\frac{1}{\pi(n+\frac{1}{4}+\frac{1}{32n+8})} < \frac{1}{\pi\sqrt{(n+\frac{1}{4})^2+\frac{1}{16}}} < \bigl(\frac{(2n-1)!!}{(2n)!!}\bigr)^2 < \frac{1}{\pi(n+\frac{1}{4}+\frac{1}{32n+16})} < \frac{1}{\pi(n+\frac{1}{4})}$ for all $n \ge 0$ (with step numerators $-9$, $-(4n+3)$, $+(6n+1)$, $+1$) and pair the 1-step AGM sandwich (exact through $O((1-k')^3)$ with symmetric $\frac{1}{1024}(1-k')^4$ half-gaps) with the logarithmic-singularity-matched Wallis upper bound for the complete elliptic integral $K(k)$. Fifth (Theorem~\ref{thm:digamma}), we establish complete monotonicity of $\frac{1}{24(x+1/2)^2} - (\psi(x+1) - \ln(x+\frac{1}{2}))$ via a one-line positive power series and prove the all-$x \ge 0$ $O(x^{-6})$ digamma--harmonic sandwich $\frac{1}{24(x+1/2)^2+21/5} < \psi(x+1) - \ln(x+\frac{1}{2}) < \frac{1}{24(x+1/2)^2}$ (lower error $\frac{2071}{806400}(x+\frac{1}{2})^{-6}$). All 26 algebraic, shifted-polynomial, and 8 structural list/$\N$-inductive certificates are machine-checked in standalone zero-Mathlib Lean~4.36.0 (\texttt{0 sorry}, core axioms only) paired with an AST-audited zero-float SymPy verification suite.
+\end{abstract}
+
+\section{Introduction and Preliminaries}\label{sec:intro}
+
+The theory of completely monotonic functions—characterized by Bernstein~\cite{Bernstein1928} and Widder~\cite{Widder1941} as Laplace transforms of nonnegative Borel measures (see also~\cite{SSV2012,AAR1999})—provides an exact structural backbone for classical special-function inequalities. Five landmark threads shape this literature: gamma-ratio inequalities initiated by Wendel~\cite{Wendel1948}, Gautschi~\cite{Gautschi1959}, and Kershaw~\cite{Kershaw1983}, and elevated to complete monotonicity by Bustoz--Ismail~\cite{BustozIsmail1986}, Alzer~\cite{Alzer1997}, Elezovi\'c--Giordano--Pe\v{c}ari\'c~\cite{EGP2000}, and Qi~\cite{Qi2010}; polygamma Tur\'an-type complete monotonicity established by Alzer--Wells~\cite{AlzerWells1998} and generalized to four-index configurations by Gao~\cite{Gao2019}; Binet's integral representation~\cite{Binet1839} and Robbins' elementary Stirling bounds~\cite{Robbins1955}; sharp Wallis-ratio bounds of Kazarinoff~\cite{Kazarinoff1956}, Gurland~\cite{Gurland1956}, and Chen--Qi~\cite{ChenQi2005} alongside arithmetic-geometric mean (AGM) and complete elliptic integral inequalities of Carlson~\cite{Carlson1966}, Borwein--Borwein~\cite{BorweinBorwein1987}, and Alzer--Qiu~\cite{AlzerQiu2004}; and accelerated Euler--Mascheroni and digamma--harmonic approximations initiated by DeTemple~\cite{DeTemple1993}.
+
+Within this setting, we establish five unified, elementary, non-asymptotic results:
+\begin{enumerate}
+    \item Exact hyperbolic power-series and weighted AM--GM proofs of the sharp complete-monotonicity shift thresholds $\alpha \le \frac{s}{2}$ and $\alpha \ge s$ for the Gautschi--Kershaw--Wendel log-gamma difference.
+    \item A six-line Chebyshev single-crossing convolution proof of the sharp all-step $(m, k)$ polygamma Tur\'an--Hankel complete-monotonicity dichotomy and its exact multiplicative spread $1 + \frac{k^2}{m(m+2k)}$.
+    \item An exact Basel-measure sum-of-squares Jensen variance-deficit identity for Binet's kernel paired with an all-$x > 0$ $O(x^{-5})$--$O(x^{-7})$ rational Pad\'e--Stirling sandwich strictly sharpening Robbins~\cite{Robbins1955} on both sides for every $x \ge 1$.
+    \item A four-step $O(n^{-3})$ three-tier Wallis-ratio sandwich (valid for all $n \ge 0$ with constant step numerator $-9$ at the tight lower tier) coupled with complementary 1-step AGM and logarithmic-singularity-matched Wallis envelopes for $K(k)$.
+    \item A one-line positive power-series proof of complete monotonicity for the upper digamma residual paired with an all-$x \ge 0$ $O(x^{-6})$ rational Pad\'e lower bound for $\psi(x+1) - \ln(x + \frac{1}{2})$ and all harmonic numbers $H_n$.
+\end{enumerate}
+
+\paragraph{Notation.}
+A smooth function $f : (0, \infty) \to \R$ is \emph{completely monotonic} (CM) if $(-1)^r f^{(r)}(x) \ge 0$ for all $r \ge 0$ and $x > 0$, and \emph{strictly completely monotonic} if strict inequality holds for all $r \ge 0$ and $x > 0$. By the Bernstein--Widder theorem~\cite{Bernstein1928,Widder1941}, $f(x) = \int_0^\infty e^{-xt} g(t)\,dt$ with continuous $g$ on $(0, \infty)$ is strictly CM iff $g(t) \ge 0$ on $(0, \infty)$ and $g \not\equiv 0$. Write $\psi(x) := \Gamma'(x)/\Gamma(x)$ for the digamma function, $\psi_m(x) := (-1)^{m+1}\psi^{(m)}(x) = \int_0^\infty \frac{t^m e^{-xt}}{1 - e^{-t}}\,dt > 0$ ($m \ge 1$) for the signed positive polygamma functions, $\gamma = -\psi(1)$ for the Euler--Mascheroni constant, $H_n := \sum_{j=1}^n \frac{1}{j} = \psi(n+1) + \gamma$ ($H_0 := 0$) for harmonic numbers, $\mu(x) := \ln\Gamma(x) - (x - \frac{1}{2})\ln x + x - \frac{1}{2}\ln(2\pi)$ for the Stirling remainder, $w_n := \bigl(\frac{(2n-1)!!}{(2n)!!}\bigr)^2$ ($w_0 := 1$) for the squared Wallis ratio, and $K(k) := \int_0^{\pi/2} (1 - k^2 \sin^2\theta)^{-1/2}\,d\theta = \frac{\pi}{2}\sum_{n=0}^\infty w_n k^{2n}$ ($k \in (0, 1)$, $k' := \sqrt{1 - k^2}$) for the complete elliptic integral of the first kind.
+
+\paragraph{Scope Boundary and Verification Architecture.}
+All theorems treat real arguments ($x > 0$ or $x \ge 0$, $s, k \in (0, 1)$, $n \in \N$); analytic continuation to complex half-planes and $q$-deformations are outside our scope. Verification spans three independent layers: Layer~1 (the standalone Lean~4.36.0 module \code{lean/SpecialFunctionMonotonicity.lean}, $26/26$ theorems audited 1:1 in \code{lean/AuditAxioms.lean}) certifies all exact \code{Int}/\code{Nat}-scaled algebraic, shifted-polynomial positivity, factorial-spread, Wallis-step, and 8 genuine structural list/$\N$-inductive certificates (6 direct and 2 via private structural inductions) with \code{-DwarningAsError=true}, \texttt{0 sorry}, and core axioms only (2 of the 26 depend on zero axioms); Layer~2 (\code{scripts/verify_special_function_monotonicity.py}, $6/6$ pytest tests) passes a strict static AST zero-float audit (\code{ZERO_FLOAT_AST_CLEAN}) with 100\% dynamically computed witnesses across all five theorems; Layer~3 provides complete self-contained analytic proofs below (Table~\ref{tab:traceability}).
+
+\section{Gautschi--Kershaw--Wendel Complete Monotonicity Thresholds}\label{sec:gautschi}
+
+Classical bounds of Wendel~\cite{Wendel1948}, Gautschi~\cite{Gautschi1959}, and Kershaw~\cite{Kershaw1983} bracket $\Gamma(x+1)/\Gamma(x+s)$ by shifted powers $(x + \alpha)^{1-s}$, and complete monotonicity of related gamma ratios was investigated by Bustoz--Ismail~\cite{BustozIsmail1986}, Alzer~\cite{Alzer1997}, Elezovi\'c--Giordano--Pe\v{c}ari\'c~\cite{EGP2000}, and Qi~\cite{Qi2010}. Theorem~\ref{thm:gautschi} isolates the exact hyperbolic and weighted AM--GM factorizations of the Binet--Laplace kernel $K_{s,\alpha}(t)$, yielding two-line necessary and sufficient proofs of both sharp complete-monotonicity thresholds on $(0, \infty)$.
+
+\begin{theorem}[Gautschi--Kershaw--Wendel Complete Monotonicity Dichotomy]\label{thm:gautschi}
+Fix $s \in (0, 1)$ and $\alpha \ge 0$. For every $x > 0$, define
+\[
+    \Delta_{s,\alpha}(x) := \ln\frac{\Gamma(x+1)}{\Gamma(x+s)} - (1 - s)\ln(x + \alpha).
+\]
+\begin{enumerate}
+    \item[\textnormal{(a)}] \emph{Exact Binet--Laplace hyperbolic kernel.} For every $x > 0$,
+    \begin{equation}\label{eq:gautschi-kernel}
+        \Delta_{s,\alpha}(x) = \int_0^\infty \frac{e^{-xt}}{t}\,K_{s,\alpha}(t)\,dt, \qquad K_{s,\alpha}(t) := (1 - s)e^{-\alpha t} - e^{-st/2}\,\frac{\sinh\!\bigl((1 - s)t/2\bigr)}{\sinh(t/2)}.
+    \end{equation}
+
+    \item[\textnormal{(b)}] \emph{Sharp lower CM threshold ($\alpha \le s/2$).} The function $\Delta_{s,\alpha}$ is strictly completely monotonic on $(0, \infty)$ if and only if $0 \le \alpha \le \frac{s}{2}$. At the critical shift $\alpha = \frac{s}{2}$,
+    \begin{equation}\label{eq:gautschi-lower-series}
+        K_{s, s/2}(t) = \frac{e^{-st/2}}{\sinh(t/2)}\sum_{k=1}^\infty \frac{(1 - s)\bigl(1 - (1 - s)^{2k}\bigr)}{(2k + 1)!}\left(\frac{t}{2}\right)^{2k+1} \;>\; 0 \qquad (\forall\, t > 0),
+    \end{equation}
+    yielding $(x + \frac{s}{2})^{1-s} < \frac{\Gamma(x+1)}{\Gamma(x+s)}$ on $(0, \infty)$ with leading deficit $\Delta_{s, s/2}(x) = \frac{s(1-s)(2-s)}{24 x^2} + O(x^{-3})$ as $x \to \infty$.
+
+    \item[\textnormal{(c)}] \emph{Sharp upper CM threshold ($\alpha \ge s$).} The function $-\Delta_{s,\alpha}$ is strictly completely monotonic on $(0, \infty)$ if and only if $\alpha \ge s$. At the critical shift $\alpha = s$,
+    \begin{equation}\label{eq:gautschi-upper-amgm}
+        -K_{s, s}(t) = \frac{e^{-st}}{1 - e^{-t}}\Bigl[s + (1 - s)e^{-t} - e^{-(1 - s)t}\Bigr] \;>\; 0 \qquad (\forall\, t > 0),
+    \end{equation}
+    yielding $\frac{\Gamma(x+1)}{\Gamma(x+s)} < (x + s)^{1-s}$ on $(0, \infty)$ (strictly improving Gautschi's classical upper shift $\alpha = 1$) and explaining why Kershaw's tighter pointwise upper shift $\alpha_K(s) := \sqrt{s + \frac{1}{4}} - \frac{1}{2} \in (\frac{s}{2}, s)$~\cite{Kershaw1983} fails complete monotonicity on $(0, \infty)$ for every $s \in (0, 1)$, whereas $\alpha = s$ is the exact sharp upper CM threshold.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} By Gauss's integral representations $\psi(y) = \int_0^\infty (\frac{e^{-t}}{t} - \frac{e^{-yt}}{1 - e^{-t}})\,dt$ and $\ln(x + \alpha) = \int_0^\infty t^{-1}(e^{-t} - e^{-(x+\alpha)t})\,dt$~\cite{AAR1999}, integrating $\psi(x + u)$ over $u \in [s, 1]$ gives
+\[
+    \ln\frac{\Gamma(x+1)}{\Gamma(x+s)} = \int_0^\infty \frac{1}{t}\left[(1 - s)e^{-t} - \frac{e^{-(x+s)t} - e^{-(x+1)t}}{1 - e^{-t}}\right] dt.
+\]
+Subtracting $(1 - s)\ln(x + \alpha)$ cancels $(1-s)e^{-t}$ and produces $\Delta_{s,\alpha}(x) = \int_0^\infty \frac{e^{-xt}}{t}\bigl[(1-s)e^{-\alpha t} - \frac{e^{-st} - e^{-t}}{1 - e^{-t}}\bigr]\,dt$. Factoring $1 - e^{-t} = 2e^{-t/2}\sinh(t/2)$ and $e^{-st} - e^{-t} = 2e^{-(1+s)t/2}\sinh((1-s)t/2)$ cancels $2e^{-t/2}$ and yields~\eqref{eq:gautschi-kernel}.
+
+\textbf{Part (b).} Expanding $K_{s,\alpha}(t)$ around $t = 0$ gives $K_{s,\alpha}(t) = (1 - s)(\frac{s}{2} - \alpha)t + O(t^2)$ (\code{gautschi_taylor_linear_vanish_iff}). If $\alpha > \frac{s}{2}$, then $K_{s,\alpha}(t) < 0$ for sufficiently small $t > 0$, so by uniqueness of Laplace transforms and the Bernstein--Widder theorem~\cite{Bernstein1928,Widder1941}, $\Delta_{s,\alpha}$ cannot be completely monotonic on $(0, \infty)$. Conversely, at $\alpha = \frac{s}{2}$,
+\[
+    K_{s, s/2}(t) = \frac{e^{-st/2}}{\sinh(t/2)}\Bigl[(1 - s)\sinh(t/2) - \sinh\bigl((1 - s)t/2\bigr)\Bigr],
+\]
+whose Maclaurin series in $t/2$ is~\eqref{eq:gautschi-lower-series}; every $k \ge 1$ coefficient is strictly positive since $0 < 1 - s < 1$ (\code{gautschi_sinh_power_coeff_pos}). For any $0 \le \alpha \le \frac{s}{2}$, $K_{s,\alpha}(t) \ge K_{s, s/2}(t) > 0$ for all $t > 0$, so $\Delta_{s,\alpha}$ is strictly CM. The $k = 1$ term of~\eqref{eq:gautschi-lower-series} gives $K_{s, s/2}(t) = \frac{s(1-s)(2-s)}{24}t^2 + O(t^3)$ (\code{gautschi_leading_quadratic_deficit_pos}), whose Laplace transform $\int_0^\infty t e^{-xt}\,dt = x^{-2}$ yields the stated leading deficit.
+
+\textbf{Part (c).} As $t \to \infty$, $K_{s,\alpha}(t) = (1 - s)e^{-\alpha t} - e^{-st} + O(e^{-(1+s)t})$. If $0 \le \alpha < s$, then $K_{s,\alpha}(t) > 0$ for all sufficiently large $t$, so $-\Delta_{s,\alpha}$ cannot be completely monotonic on $(0, \infty)$. Conversely, at $\alpha = s$,
+\[
+    -K_{s, s}(t) = \frac{e^{-st} - e^{-t} - (1 - s)e^{-st}(1 - e^{-t})}{1 - e^{-t}} = \frac{e^{-st}}{1 - e^{-t}}\Bigl[s\cdot 1 + (1 - s)e^{-t} - 1^s (e^{-t})^{1-s}\Bigr] \;>\; 0
+\]
+for all $t > 0$ by strict weighted AM--GM (strict convexity of $z \mapsto e^z$, with discrete Bernoulli convexity formalized in \code{bernoulli_convex_power_induction}). For every $\alpha \ge s$, $-K_{s,\alpha}(t) \ge -K_{s,s}(t) > 0$ for all $t > 0$, proving strict complete monotonicity of $-\Delta_{s,\alpha}$. Since $(\frac{s+1}{2})^2 < s + \frac{1}{4} < (s + \frac{1}{2})^2$ on $(0, 1)$ implies $\frac{s}{2} < \alpha_K(s) < s$, Kershaw's pointwise upper shift $\alpha_K(s)$ violates the $\alpha \ge s$ threshold (while $\frac{s}{2} < s < \frac{s+1}{2}$ is recorded in \code{gautschi_shift_threshold_ordering}).
+\end{proof}
+
+\section{All-Step Polygamma Tur\'an--Hankel Complete Monotonicity}\label{sec:polygamma}
+
+Alzer and Wells~\cite{AlzerWells1998} proved that for $n \ge 2$, $(\psi^{(n)}(x))^2 - c\,\psi^{(n-1)}(x)\psi^{(n+1)}(x)$ is strictly completely monotonic on $(0, \infty)$ iff $c \le \frac{n-1}{n}$ and its negation is strictly CM iff $c \ge \frac{n}{n+1}$; general four-index configurations were subsequently analyzed by Gao~\cite{Gao2019}. Theorem~\ref{thm:polygamma} delivers a self-contained six-line Chebyshev single-crossing convolution proof for every order $m \ge 1$ and arbitrary step $k \ge 1$, together with the exact multiplicative spread law and Hankel positive definiteness.
+
+\begin{theorem}[All-Step Polygamma Tur\'an--Hankel Dichotomy and Spread Law]\label{thm:polygamma}
+Let $m \ge 1$ and $k \ge 1$ be integers, and set
+\begin{align}\label{eq:polygamma-consts}
+    F_{m,k}(x; c) &:= \psi_{m+k}(x)^2 - c\,\psi_m(x)\psi_{m+2k}(x), \nonumber\\
+    c_\infty(m, k) &:= \frac{((m + k - 1)!)^2}{(m - 1)!(m + 2k - 1)!}, \qquad
+    c_0(m, k) := \frac{((m + k)!)^2}{m!(m + 2k)!}.
+\end{align}
+\begin{enumerate}
+    \item[\textnormal{(a)}] \emph{Sharp all-step complete monotonicity (iff).} On $(0, \infty)$:
+    \begin{itemize}
+        \item $F_{m,k}(x; c)$ is strictly completely monotonic if and only if $c \le c_\infty(m, k)$;
+        \item $-F_{m,k}(x; c)$ is strictly completely monotonic if and only if $c \ge c_0(m, k)$.
+    \end{itemize}
+
+    \item[\textnormal{(b)}] \emph{Sharp universal ratio sandwich, spread law, and Hankel positivity.} For every $m, k \ge 1$ and $x > 0$,
+    \begin{equation}\label{eq:polygamma-ratio}
+        c_\infty(m, k) < \frac{\psi_{m+k}(x)^2}{\psi_m(x)\psi_{m+2k}(x)} < c_0(m, k),
+        \quad
+        \frac{c_0(m, k)}{c_\infty(m, k)} = \frac{(m + k)^2}{m(m + 2k)} = 1 + \frac{k^2}{m(m + 2k)} > 1,
+    \end{equation}
+    specializing at $k = 1$ to $[\frac{m}{m+1}, \frac{m+1}{m+2}]$~\cite{AlzerWells1998} and at $k = 2$ to $[\frac{m(m+1)}{(m+2)(m+3)}, \frac{(m+1)(m+2)}{(m+3)(m+4)}]$. Moreover, every $r \times r$ polygamma Hankel matrix $H_r^{(m)}(x) := [\psi_{m+i+j}(x)]_{0 \le i, j \le r-1}$ ($r \ge 1$) is strictly positive definite on $(0, \infty)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Necessity.} As $x \to \infty$, $\psi_r(x) \sim (r - 1)! x^{-r}$, so $F_{m,k}(x; c) \sim [((m+k-1)!)^2 - c(m-1)!(m+2k-1)!]\,x^{-2(m+k)}$; hence $F_{m,k}(x; c) \ge 0$ for large $x$ requires $c \le c_\infty(m, k)$. As $x \to 0^+$, $\psi_r(x) \sim r! x^{-(r+1)}$, so $-F_{m,k}(x; c) \sim [c\,m!(m+2k)! - ((m+k)!)^2]\,x^{-2(m+k+1)}$; hence $-F_{m,k}(x; c) \ge 0$ near $0^+$ requires $c \ge c_0(m, k)$.
+
+\textbf{Sufficiency (six-line single-crossing convolution proof).} By the Laplace convolution of $\psi_a(x) = \int_0^\infty \frac{t^a e^{-xt}}{1 - e^{-t}}\,dt$ and the substitution $u = s v$ ($v \in (0, 1)$), symmetrizing under $v \leftrightarrow 1 - v$ yields
+\begin{equation}\label{eq:polygamma-conv}
+    F_{m,k}(x; c) = 2\int_0^\infty s^{2m+2k+1} e^{-xs} \left[\int_0^{1/2} v^m(1 - v)^m\,\Phi_c(v)\,w_s(v)\,dv\right] ds,
+\end{equation}
+where $w_s(v) := \bigl[(1 - e^{-sv})(1 - e^{-s(1-v)})\bigr]^{-1}$ and
+\[
+    \Phi_c(v) := v^k(1 - v)^k - c\,\frac{v^{2k} + (1 - v)^{2k}}{2} = v^k(1 - v)^k\left[1 - c\cosh\!\left(k\ln\frac{1 - v}{v}\right)\right].
+\]
+Observe three elementary facts on $v \in (0, \frac{1}{2}]$ for every fixed $s > 0$:
+\begin{enumerate}
+    \item Since $u \mapsto \ln(1 - e^{-u})$ satisfies $(\ln(1 - e^{-u}))'' = -\frac{e^{-u}}{(1 - e^{-u})^2} < 0$, the symmetric function $\ln w_s(v)$ is strictly convex on $(0, 1)$, so $w_s(v)$ is \emph{strictly decreasing} on $(0, \frac{1}{2}]$.
+    \item Since $u \mapsto \ln\frac{u}{1 - e^{-u}}$ satisfies $(\ln\frac{u}{1 - e^{-u}})'' = \frac{1}{4\sinh^2(u/2)} - \frac{1}{u^2} < 0$, the symmetric function $h_s(v) := v(1 - v)\,w_s(v)$ is strictly log-concave on $(0, 1)$, so $h_s(v)$ is \emph{strictly increasing} on $(0, \frac{1}{2}]$.
+    \item For every $c \in (0, 1)$ (in particular $c_\infty(m, k) < c_0(m, k) < 1$ since $m!(m+2k)! > ((m+k)!)^2$), $v \mapsto 1 - c\cosh(k\ln\frac{1-v}{v})$ is strictly increasing on $(0, \frac{1}{2}]$ from $-\infty$ at $0^+$ to $1 - c > 0$ at $\frac{1}{2}$, hence $\Phi_c(v)$ changes sign \emph{strictly once} at a unique $v_c \in (0, \frac{1}{2})$ (negative on $(0, v_c)$, positive on $(v_c, \frac{1}{2}]$).
+\end{enumerate}
+By the Euler Beta integral $B(a+1, b+1) = \frac{a!b!}{(a+b+1)!}$, the definitions~\eqref{eq:polygamma-consts} enforce exact zero integrals:
+\[
+    \int_0^{1/2} v^m(1-v)^m \Phi_{c_0}(v)\,dv = 0, \qquad \int_0^{1/2} v^{m-1}(1-v)^{m-1} \Phi_{c_\infty}(v)\,dv = 0.
+\]
+Applying the single-crossing principle (\code{chebyshev_single_crossing_list}):
+\begin{itemize}
+    \item At $c = c_0(m, k)$: since $w_s(v) > w_s(v_{c_0})$ where $\Phi_{c_0}(v) < 0$ and $w_s(v) < w_s(v_{c_0})$ where $\Phi_{c_0}(v) > 0$, we have $\int_0^{1/2} v^m(1-v)^m \Phi_{c_0}(v)\,w_s(v)\,dv < w_s(v_{c_0})\int_0^{1/2} v^m(1-v)^m \Phi_{c_0}(v)\,dv = 0$ for every $s > 0$. Hence by~\eqref{eq:polygamma-conv} and Bernstein--Widder, $-F_{m,k}(x; c_0)$ is strictly CM, and so is $-F_{m,k}(x; c) = -F_{m,k}(x; c_0) + (c - c_0)\psi_m\psi_{m+2k}$ for every $c \ge c_0(m, k)$.
+    \item At $c = c_\infty(m, k)$: rewriting the inner integrand in~\eqref{eq:polygamma-conv} as $v^{m-1}(1-v)^{m-1}\Phi_{c_\infty}(v)\,h_s(v)$ and using that $h_s(v)$ is strictly increasing on $(0, \frac{1}{2}]$ gives $\int_0^{1/2} v^{m-1}(1-v)^{m-1}\Phi_{c_\infty}(v)\,h_s(v)\,dv > h_s(v_{c_\infty})\int_0^{1/2} v^{m-1}(1-v)^{m-1}\Phi_{c_\infty}(v)\,dv = 0$ for every $s > 0$. Thus $F_{m,k}(x; c_\infty)$ is strictly CM, and so is $F_{m,k}(x; c) = F_{m,k}(x; c_\infty) + (c_\infty - c)\psi_m\psi_{m+2k}$ for every $c \le c_\infty(m, k)$.
+\end{itemize}
+\textbf{Part (b).} Evaluating Part~(a) at derivative order $0$ gives~\eqref{eq:polygamma-ratio}; the exact factorial spread ratio $\frac{c_0}{c_\infty} = \frac{(m+k)^2}{m(m+2k)}$ and the $k = 1, 2$ collapses are certified in \code{polygamma_turan_spread_identity}, \code{polygamma_k1_alzer_wells_collapse}, and \code{polygamma_k2_collapse_identity}. For any nonzero $a = (a_0, \dots, a_{r-1}) \in \R^r$, $a^T H_r^{(m)}(x) a = \int_0^\infty (\sum_{i=0}^{r-1} a_i t^i)^2 \frac{t^m e^{-xt}}{1 - e^{-t}}\,dt > 0$, proving $H_r^{(m)}(x) \succ 0$ (with $2\times 2$ Stieltjes Cauchy--Schwarz formalized in \code{hankel_2x2_cauchy_schwarz_list}).
+\end{proof}
+
+\section{Binet--Stirling Variance-Deficit Law and All-\texorpdfstring{$x > 0$}{x > 0} Pad\'e Envelopes}\label{sec:binet}
+
+Binet's first formula~\cite{Binet1839} expresses the Stirling remainder $\mu(x) = \ln\Gamma(x) - (x - \frac{1}{2})\ln x + x - \frac{1}{2}\ln(2\pi)$ as the Laplace transform $\mu(x) = \int_0^\infty \phi(t)\,e^{-xt}\,dt$ of the positive kernel
+\begin{equation}\label{eq:binet-kernel}
+    \phi(t) := \frac{1}{t}\left(\frac{1}{e^t - 1} - \frac{1}{t} + \frac{1}{2}\right) = \frac{1}{t^2}\left(\frac{t}{2}\coth\frac{t}{2} - 1\right) = 2\sum_{n=1}^\infty \frac{1}{t^2 + 4\pi^2 n^2} \;>\; 0 \qquad (t > 0).
+\end{equation}
+Theorem~\ref{thm:binet} pairs an exact sum-of-squares Jensen variance-deficit identity on the Basel partial-fraction series~\eqref{eq:binet-kernel} with an elementary all-$x > 0$ rational Pad\'e sandwich that strictly sharpens Robbins' classical bounds $\frac{1}{12x+1} < \mu(x) < \frac{1}{12x}$~\cite{Robbins1955} on both sides for every $x \ge 1$ while reducing asymptotic error from $O(x^{-2})$ to $O(x^{-5})$ and $O(x^{-7})$.
+
+\begin{theorem}[Binet--Stirling Variance-Deficit Identity and $O(x^{-5})$--$O(x^{-7})$ Pad\'e Sandwich]\label{thm:binet}
+Let $x > 0$ and $t > 0$.
+\begin{enumerate}
+    \item[\textnormal{(a)}] \emph{Exact Basel-measure sum-of-squares Jensen variance deficit.} With the discrete Basel probability weights $p_n := \frac{6}{\pi^2 n^2}$ ($\sum_{n=1}^\infty p_n = 1$), Binet's kernel obeys the exact nonnegative identity
+    \begin{equation}\label{eq:binet-jensen}
+        \phi(t) - \frac{5}{60 + t^2} = \frac{t^4}{12\bigl(1 + t^2/60\bigr)^2}\sum_{n=1}^\infty p_n\,\frac{\bigl(\frac{1}{4\pi^2 n^2} - \frac{1}{60}\bigr)^2}{1 + \frac{t^2}{4\pi^2 n^2}} \;>\; 0 \qquad (\forall\, t > 0),
+    \end{equation}
+    matching $\phi(t)$ through $O(t^2)$ with exact $t^4$ variance coefficient $\frac{1}{12}\operatorname{Var}_p\!\bigl(\frac{1}{4\pi^2 n^2}\bigr) = \frac{1}{100800}$. Consequently, $\mu(x) - \int_0^\infty \frac{5}{60 + t^2}\,e^{-xt}\,dt$ is strictly completely monotonic on $(0, \infty)$ with asymptotics $\frac{1}{4200 x^5} + O(x^{-7})$ as $x \to \infty$.
+
+    \item[\textnormal{(b)}] \emph{Exact all-$x > 0$ $O(x^{-5})$--$O(x^{-7})$ rational Pad\'e--Stirling sandwich.} For every real $x > 0$,
+    \begin{equation}\label{eq:stirling-pade}
+        g_{\mathrm{lo}}(x) := \frac{5x}{60x^2 + 2} = \frac{1}{12x + \frac{2}{5x}} \;<\; \mu(x) \;<\; \frac{210x^2 + 53}{360x(7x^2 + 2)} = \frac{1}{12x} - \frac{7}{2520x^3 + 720x} =: g_{\mathrm{hi}}(x),
+    \end{equation}
+    with asymptotic errors $\mu(x) - g_{\mathrm{lo}}(x) \sim \frac{53}{75600 x^5}$ and $g_{\mathrm{hi}}(x) - \mu(x) \sim \frac{13}{35280 x^7}$ as $x \to \infty$. For every $x \ge 1$,~\eqref{eq:stirling-pade} strictly refines Robbins' sandwich on both sides: $\frac{1}{12x + 1} < g_{\mathrm{lo}}(x) < \mu(x) < g_{\mathrm{hi}}(x) < \frac{1}{12x}$.
+
+    \item[\textnormal{(c)}] \emph{All-order Bernoulli remainder complete monotonicity.} For every integer $M \ge 0$, the signed truncated Stirling remainder satisfies
+    \begin{equation}\label{eq:stirling-bernoulli}
+        (-1)^M\!\left[\mu(x) - \sum_{k=1}^M \frac{B_{2k}}{2k(2k - 1)x^{2k - 1}}\right] = 2\sum_{n=1}^\infty \int_0^\infty \frac{t^{2M}}{(4\pi^2 n^2)^M (t^2 + 4\pi^2 n^2)}\,e^{-xt}\,dt,
+    \end{equation}
+    and is therefore strictly completely monotonic on $(0, \infty)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} For any probability weights $\{p_n\}$ and $u_n \ge 0$ with mean $\bar{u} := \sum_n p_n u_n$, adding the zero-mean tangent term $\sum_n p_n \frac{u_n - \bar{u}}{(1+\bar{u})^2} = 0$ yields the exact identity (\code{jensen_reciprocal_variance_deficit_list})
+\[
+    \sum_n \frac{p_n}{1 + u_n} - \frac{1}{1 + \bar{u}} = \sum_n p_n\!\left(\frac{1}{1 + u_n} - \frac{1}{1 + \bar{u}} + \frac{u_n - \bar{u}}{(1 + \bar{u})^2}\right) = \frac{1}{(1 + \bar{u})^2}\sum_n p_n\,\frac{(u_n - \bar{u})^2}{1 + u_n} \;\ge\; 0.
+\]
+Rewriting~\eqref{eq:binet-kernel} as $\phi(t) = \frac{1}{12}\sum_{n=1}^\infty p_n \frac{1}{1 + u_n}$ with $p_n = \frac{6}{\pi^2 n^2}$ and $u_n = \frac{t^2}{4\pi^2 n^2}$ gives $\bar{u} = \frac{6 t^2}{4\pi^4}\zeta(4) = \frac{6 t^2}{4\pi^4}\cdot\frac{\pi^4}{90} = \frac{t^2}{60}$ and $\frac{1}{12(1 + t^2/60)} = \frac{5}{60 + t^2}$, proving~\eqref{eq:binet-jensen}. As $t \to 0^+$, the $t^4$ coefficient is $\frac{1}{12}\bigl(\frac{6}{\pi^2}\frac{\zeta(6)}{16\pi^4} - \frac{1}{3600}\bigr) = \frac{1}{12}(\frac{1}{2520} - \frac{1}{3600}) = \frac{1}{100800}$ (\code{binet_basel_variance_coeff_exact}), so Laplace integration gives $\frac{4!}{100800 x^5} = \frac{1}{4200 x^5}$.
+
+\textbf{Part (b).} Define $r_{\mathrm{lo}}(x) := \mu(x) - g_{\mathrm{lo}}(x)$ and $r_{\mathrm{hi}}(x) := g_{\mathrm{hi}}(x) - \mu(x)$, both vanishing as $x \to \infty$. Since $\mu(x) - \mu(x + 1) = (x + \frac{1}{2})\ln(1 + \frac{1}{x}) - 1$, their unit step differences are
+\[
+    \delta_{\mathrm{lo}}(x) := r_{\mathrm{lo}}(x) - r_{\mathrm{lo}}(x + 1) = \bigl(x + \tfrac{1}{2}\bigr)\ln\!\left(1 + \frac{1}{x}\right) - 1 - \bigl(g_{\mathrm{lo}}(x) - g_{\mathrm{lo}}(x + 1)\bigr),
+\]
+\[
+    \delta_{\mathrm{hi}}(x) := r_{\mathrm{hi}}(x) - r_{\mathrm{hi}}(x + 1) = \bigl(g_{\mathrm{hi}}(x) - g_{\mathrm{hi}}(x + 1)\bigr) - \left[\bigl(x + \tfrac{1}{2}\bigr)\ln\!\left(1 + \frac{1}{x}\right) - 1\right].
+\]
+Differentiating twice eliminates the logarithm completely ($\frac{d^2}{dx^2}[(x+\frac{1}{2})\ln(1+\frac{1}{x})] = \frac{1}{2x^2(x+1)^2}$), yielding $\delta_{\mathrm{lo}}''(x) = P_{\mathrm{lo}}(x)/D_{\mathrm{lo}}(x)$ and $\delta_{\mathrm{hi}}''(x) = P_{\mathrm{hi}}(x)/D_{\mathrm{hi}}(x)$ with strictly positive denominators
+\[
+    D_{\mathrm{lo}}(x) = 2x^2(x + 1)^2(30x^2 + 1)^3(30x^2 + 60x + 31)^3, \quad
+    D_{\mathrm{hi}}(x) = 10x^3(x + 1)^3(7x^2 + 2)^3(7x^2 + 14x + 9)^3
+\]
+and all-positive degree-8 numerators
+\begin{align*}
+    P_{\mathrm{lo}}(x) &= 214650000x^8 + 858600000x^7 + 1324998000x^6 + 969894000x^5 + 328881600x^4 \\
+                       &\quad + 42973200x^3 + 3110580x^2 + 172980x + 29791, \\
+    P_{\mathrm{hi}}(x) &= 218491x^8 + 873964x^7 + 1508857x^6 + 1467697x^5 + 928795x^4 \\
+                       &\quad + 431053x^3 + 153237x^2 + 36666x + 8586.
+\end{align*}
+Every coefficient in both degree-8 numerators and every factor in both denominators is strictly positive for all $x > 0$ (\code{stirling_pade_lower_d2_pos}, \code{stirling_pade_upper_d2_pos}). Since $\delta_{\mathrm{lo}}(\infty) = \delta_{\mathrm{lo}}'(\infty) = 0$ and $\delta_{\mathrm{lo}}'' > 0$, we obtain $\delta_{\mathrm{lo}}'(x) < 0$ and hence $\delta_{\mathrm{lo}}(x) > 0$ for all $x > 0$ (and identically $\delta_{\mathrm{hi}}(x) > 0$). Telescoping $r(x) = \sum_{j=0}^\infty \delta(x + j) > 0$ (\code{harmonic_telescoping_step_induction}) proves~\eqref{eq:stirling-pade} for all $x > 0$. For $x \ge 1$, the strict ordering $\frac{1}{12x+1} < g_{\mathrm{lo}}(x) < g_{\mathrm{hi}}(x) < \frac{1}{12x}$ follows from the positive cleared differences $5x - 2 > 0$, $106 > 0$, and $84x > 0$ (\code{stirling_pade_bounds_ordering}).
+
+\textbf{Part (c).} Applying the exact geometric alternation identity $\frac{1}{t^2 + A} = \sum_{j=0}^{M-1} \frac{(-1)^j t^{2j}}{A^{j+1}} + \frac{(-1)^M t^{2M}}{A^M(t^2 + A)}$ (certified in \code{bernoulli_partial_fraction_alternation_step}) to each term $A = 4\pi^2 n^2$ of~\eqref{eq:binet-kernel}, using $2\sum_{n=1}^\infty (4\pi^2 n^2)^{-k} = (-1)^{k-1}\frac{B_{2k}}{(2k)!}$ and $\int_0^\infty t^{2k-2} e^{-xt}\,dt = \frac{(2k-2)!}{x^{2k-1}}$, directly yields~\eqref{eq:stirling-bernoulli}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    name=leftpanel,
+    width=0.41\textwidth,
+    height=6.0cm,
+    xlabel={Argument $x$},
+    ylabel={$\log_{10}(\text{relative error})$},
+    xmin=1, xmax=10,
+    ymin=-9.0, ymax=-0.8,
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    title={\small (a) Stirling--Pad\'e \& Digamma Error Decay},
+    legend style={at={(0.03,0.03)}, anchor=south west, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50, cells={anchor=west}},
+    clip=true
+]
+\addplot[very thick, dotted, gray!70!black, mark=triangle*, mark size=1.4pt] coordinates {
+    (1,-1.292) (2,-1.489) (3,-1.629) (4,-1.735) (5,-1.821) (6,-1.893) (8,-2.009) (10,-2.100)
+};
+\addlegendentry{Robbins $\frac{1}{12x+1}$ ($O(x^{-1})$ rel.)}
+
+\addplot[very thick, solid, teal!75!black, mark=diamond*, mark size=1.5pt] coordinates {
+    (1,-2.102) (2,-2.882) (3,-3.430) (4,-3.850) (5,-4.190) (6,-4.475) (8,-4.936) (10,-5.300)
+};
+\addlegendentry{Digamma Pad\'e lo ($O(x^{-4})$ rel.)}
+
+\addplot[very thick, solid, blue!75!black, mark=square*, mark size=1.3pt] coordinates {
+    (1,-2.289) (2,-3.352) (3,-4.019) (4,-4.504) (5,-4.885) (6,-5.197) (8,-5.693) (10,-6.079)
+};
+\addlegendentry{Stirling Pad\'e lo ($O(x^{-4})$ rel.)}
+
+\addplot[very thick, solid, red!75!black, mark=*, mark size=1.4pt] coordinates {
+    (1,-2.862) (2,-4.338) (3,-5.305) (4,-6.019) (5,-6.582) (6,-7.047) (8,-7.787) (10,-8.363)
+};
+\addlegendentry{Stirling Pad\'e hi ($O(x^{-6})$ rel.)}
+\end{axis}
+
+\begin{axis}[
+    at={(leftpanel.south east)},
+    xshift=2.15cm,
+    width=0.41\textwidth,
+    height=6.0cm,
+    xlabel={Modulus $k \in (0, 1)$},
+    ylabel={Complete elliptic integral $K(k)$},
+    xmin=0.05, xmax=1.0,
+    ymin=1.50, ymax=3.50,
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    title={\small (b) $K(k)$ AGM vs.\ Wallis Envelopes},
+    legend style={at={(0.03,0.97)}, anchor=north west, font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50, cells={anchor=west}},
+    clip=true
+]
+\addplot[very thick, dashed, red!75!black] coordinates {
+    (0.05,1.5718) (0.2,1.5869) (0.4,1.6400) (0.6,1.7508) (0.75,1.9110) (0.85,2.1103) (0.9,2.2816) (0.94,2.5099) (0.97,2.8375) (0.99,3.3933)
+};
+\addlegendentry{1-step AGM upper $U_{\mathrm{AGM}}(k)$}
+
+\addplot[very thick, dotted, teal!75!black] coordinates {
+    (0.05,1.5718) (0.2,1.5872) (0.4,1.6412) (0.6,1.7536) (0.75,1.9156) (0.85,2.1162) (0.9,2.2877) (0.94,2.5149) (0.97,2.8368) (0.99,3.3659)
+};
+\addlegendentry{Wallis log upper $U_W(k)$}
+
+\addplot[very thick, solid, black, mark=*, mark size=1.1pt] coordinates {
+    (0.05,1.5718) (0.2,1.5869) (0.4,1.6400) (0.6,1.7508) (0.75,1.9110) (0.85,2.1099) (0.9,2.2805) (0.94,2.5069) (0.97,2.8280) (0.99,3.3566)
+};
+\addlegendentry{Exact $K(k)$}
+
+\addplot[very thick, dashed, blue!75!black] coordinates {
+    (0.05,1.5718) (0.2,1.5869) (0.4,1.6400) (0.6,1.7507) (0.75,1.9109) (0.85,2.1096) (0.9,2.2795) (0.94,2.5039) (0.97,2.8186) (0.99,3.3205)
+};
+\addlegendentry{1-step AGM lower $L_{\mathrm{AGM}}(k)$}
+\end{axis}
+\end{tikzpicture}
+\caption{Quantitative precision of Theorems~\ref{thm:binet}, \ref{thm:wallis}, and~\ref{thm:digamma}. \textbf{(a)}~$\log_{10}$ relative error across $x \in [1, 10]$ comparing Robbins' classical $\frac{1}{12x+1}$ bound against our $O(x^{-5})$ lower ($g_{\mathrm{lo}}$) and $O(x^{-7})$ upper ($g_{\mathrm{hi}}$) Stirling--Pad\'e bounds (reaching $8.36$ digits at $x = 10$) and our $O(x^{-6})$ digamma--harmonic lower bound. \textbf{(b)}~Complete elliptic integral $K(k)$ bracketed by the 1-step AGM sandwich $[L_{\mathrm{AGM}}, U_{\mathrm{AGM}}]$ and the elementary logarithmic Wallis upper bound $U_W(k)$, which crosses below $U_{\mathrm{AGM}}(k)$ near $k \approx 0.97$ ($3.3659$ vs.\ $3.3933$ at $k = 0.99$ for exact $3.3566$).}
+\label{fig:special-fn}
+\end{figure}
+
+\section{Exact \texorpdfstring{$O(n^{-3})$}{O(n-3)} Three-Tier Wallis and Complete Elliptic \texorpdfstring{$K(k)$}{K(k)} Sandwiches}\label{sec:wallis}
+
+Classical bounds for the Wallis ratio $W_n := \frac{(2n-1)!!}{(2n)!!}$ were established by Kazarinoff~\cite{Kazarinoff1956}, Gurland~\cite{Gurland1956}, and Chen--Qi~\cite{ChenQi2005} (who proved $\frac{1}{\sqrt{\pi(n + 4/\pi - 1)}} < W_n \le \frac{1}{\sqrt{\pi(n + 1/4)}}$ for $n \ge 1$). Theorem~\ref{thm:wallis} sharpens the squared Wallis ratio $w_n = W_n^2$ to an explicit three-tier $O(n^{-3})$ sandwich valid for every $n \ge 0$ via four one-line signed polynomial step identities, and combines the resulting power series with Gauss's AGM~\cite{Carlson1966,BorweinBorwein1987,AlzerQiu2004} to bracket $K(k)$ uniformly across all $k \in (0, 1)$.
+
+\begin{theorem}[Three-Tier $O(n^{-3})$ Wallis-Ratio and Complete Elliptic $K(k)$ Sandwiches]\label{thm:wallis}
+Let $w_n := \bigl(\frac{(2n-1)!!}{(2n)!!}\bigr)^2$ ($w_0 := 1$).
+\begin{enumerate}
+    \item[\textnormal{(a)}] \emph{Exact three-tier $O(n^{-3})$ Wallis sandwich.} For every integer $n \ge 0$,
+    \begin{equation}\label{eq:wallis-tiers}
+        \frac{1}{\pi\!\left(n + \frac{1}{4} + \frac{1}{32n + 8}\right)} \;<\;
+        \frac{1}{\pi\sqrt{\left(n + \frac{1}{4}\right)^2 + \frac{1}{16}}} \;<\;
+        w_n \;<\;
+        \frac{1}{\pi\!\left(n + \frac{1}{4} + \frac{1}{32n + 16}\right)} \;<\;
+        \frac{1}{\pi\!\left(n + \frac{1}{4}\right)},
+    \end{equation}
+    where the two outermost rational tiers satisfy the exact difference-of-one-square identity $\bigl(n + \frac{1}{4} + \frac{1}{32n+8}\bigr)^2 - \bigl((n + \frac{1}{4})^2 + \frac{1}{16}\bigr) = \frac{1}{(32n+8)^2}$ and the exact $O(n^{-3})$ relative gap $\bigl(n + \frac{1}{4} + \frac{1}{32n+8}\bigr) - \bigl(n + \frac{1}{4} + \frac{1}{32n+16}\bigr) = \frac{1}{16(4n+1)(2n+1)}$.
+
+    \item[\textnormal{(b)}] \emph{Complementary AGM and logarithmic-Wallis $K(k)$ sandwich.} For every modulus $k \in (0, 1)$ with $k' := \sqrt{1 - k^2}$,
+    \begin{equation}\label{eq:elliptic-sandwich}
+        \frac{\pi}{2}\!\left(\frac{2}{1 + \sqrt{k'}}\right)^2 \;<\; K(k) \;<\; \min\!\left\{\frac{\pi}{2}\,k'^{-1/4}\sqrt{\frac{2}{1 + k'}},\;\; U_W(k)\right\},
+    \end{equation}
+    where $U_W(k) := \frac{\pi}{2} - 2 + \frac{1}{2\sqrt{k}}\ln\!\left(\frac{1 + \sqrt{k}}{1 - \sqrt{k}}\right) + \frac{1}{\sqrt{k}}\arctan(\sqrt{k})$. As $k' = 1 - \varepsilon \to 1^-$, the 1-step AGM sandwich matches $\AGM(1, k')$ through $O(\varepsilon^3)$ with exact symmetric half-gaps $\frac{1}{1024}\varepsilon^4 + O(\varepsilon^5)$ on both sides; as $k \to 1^-$, $U_W(k)$ strictly improves upon the 1-step AGM upper bound and matches the logarithmic singularity $K(k) = \frac{1}{2}\ln\frac{1}{1-k} + \frac{3}{2}\ln 2 + o(1)$ within the universal additive constant $\frac{3\pi}{4} - 2 - \frac{1}{2}\ln 2 \approx 0.00962$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} By Wallis' product, $\lim_{n\to\infty} n\,w_n = \frac{1}{\pi}$, so every sequence $f(n)\,w_n$ with $f(n) = n + O(1)$ converges to $\frac{1}{\pi}$. Using $w_{n+1}/w_n = (2n+1)^2/(2n+2)^2$, direct rational expansion yields four exact, single-sign step identities for every integer $n \ge 0$:
+\begin{align*}
+    \frac{(n + \frac{5}{4})\,w_{n+1}}{(n + \frac{1}{4})\,w_n} - 1 &= \frac{+1}{4(n+1)^2(4n+1)} \;>\; 0, \\
+    f_{16}(n + 1)(2n+1)^2 - f_{16}(n)(2n+2)^2 &= \frac{+(6n + 1)}{16(2n+1)(2n+3)} \;>\; 0, \\
+    \frac{\bigl((n+\frac{5}{4})^2 + \frac{1}{16}\bigr)w_{n+1}^2}{\bigl((n+\frac{1}{4})^2 + \frac{1}{16}\bigr)w_n^2} - 1 &= \frac{-(4n + 3)}{16(n+1)^4(8n^2 + 4n + 1)} \;<\; 0, \\
+    f_8(n + 1)(2n+1)^2 - f_8(n)(2n+2)^2 &= \frac{-9}{8(4n+1)(4n+5)} \;<\; 0,
+\end{align*}
+where $f_d(n) := n + \frac{1}{4} + \frac{1}{32n + d}$ (all four cleared-integer identities certified in \code{wallis_lower_monotone_step}, \code{wallis_tight_upper_step_d16}, \code{wallis_tight_lower_step_d8}, and \code{wallis_sqrt_step_and_gap_identity}). Consequently, $(n+\frac{1}{4})w_n$ and $f_{16}(n)w_n$ increase strictly to $\frac{1}{\pi}$, whereas $\sqrt{(n+\frac{1}{4})^2 + \frac{1}{16}}\,w_n$ and $f_8(n)w_n$ decrease strictly to $\frac{1}{\pi}$. Combining these four monotone limits with the exact identity $f_8(n)^2 - ((n+\frac{1}{4})^2 + \frac{1}{16}) = \frac{1}{(32n+8)^2} > 0$ (\code{wallis_sqrt_step_and_gap_identity}) proves all four strict inequalities in~\eqref{eq:wallis-tiers} for every $n \ge 0$.
+
+\textbf{Part (b).} By Gauss's AGM theorem~\cite{BorweinBorwein1987}, $K(k) = \frac{\pi}{2\,\AGM(1, k')}$. Executing one AGM iteration $(a_1, b_1) = (\frac{1+k'}{2}, \sqrt{k'})$ gives $a_1 > b_1 > 0$ for all $k \in (0, 1)$, so the next iteration satisfies $b_2 = \sqrt{a_1 b_1} < \AGM(1, k') < \frac{a_1 + b_1}{2} = a_2$ (with $a_2^2 - b_2^2 = \frac{1}{4}(a_1 - b_1)^2 > 0$, \code{agm_one_step_sandwich_and_order4_gap}). Since $a_2 = (\frac{1+\sqrt{k'}}{2})^2$ and $b_2 = k'^{1/4}\sqrt{\frac{1+k'}{2}}$, taking reciprocals yields the 1-step AGM sandwich in~\eqref{eq:elliptic-sandwich}. Setting $k' = 1 - \varepsilon$ and expanding $a_2, b_2$, and $a_3 = \frac{a_2 + b_2}{2}$ (which agrees with $\AGM(1, 1-\varepsilon)$ through $O(\varepsilon^7)$) gives $a_2 - \AGM(1, 1-\varepsilon) = \frac{1}{1024}\varepsilon^4 + O(\varepsilon^5)$ and $\AGM(1, 1-\varepsilon) - b_2 = \frac{1}{1024}\varepsilon^4 + O(\varepsilon^5)$. For $U_W(k)$, separating the $n = 0$ term ($w_0 = 1$) in $K(k) = \frac{\pi}{2} + \frac{\pi}{2}\sum_{n=1}^\infty w_n k^{2n}$ and applying $w_n < \frac{1}{\pi(n + 1/4)}$ from~\eqref{eq:wallis-tiers} for every $n \ge 1$ gives
+\[
+    K(k) \;<\; \frac{\pi}{2} + \frac{1}{2}\sum_{n=1}^\infty \frac{k^{2n}}{n + \frac{1}{4}} = \frac{\pi}{2} - 2 + 2\sum_{n=0}^\infty \frac{k^{2n}}{4n + 1} = \frac{\pi}{2} - 2 + 2\int_0^1 \frac{du}{1 - k^2 u^4} = U_W(k),
+\]
+using partial fractions $\frac{2}{1 - k^2 u^4} = \frac{1}{1 - k u^2} + \frac{1}{1 + k u^2}$. As $k \to 1^-$, $1 - \sqrt{k} = \frac{1 - k}{1 + \sqrt{k}} \sim \frac{1 - k}{2}$ yields $U_W(k) = \frac{1}{2}\ln\frac{1}{1-k} + \ln 2 + \frac{3\pi}{4} - 2 + o(1)$, whereas $K(k) = \frac{1}{2}\ln\frac{1}{1-k} + \frac{3}{2}\ln 2 + o(1)$~\cite{BorweinBorwein1987} and $U_{\mathrm{AGM}}(k) \sim \frac{\pi}{2^{7/8}}(1 - k)^{-1/8} \to \infty$ algebraically faster than $\ln\frac{1}{1-k}$.
+\end{proof}
+
+\section{Digamma--Harmonic Complete Monotonicity and \texorpdfstring{$O(x^{-6})$}{O(x-6)} Pad\'e Bounds}\label{sec:digamma}
+
+DeTemple~\cite{DeTemple1993} showed that $H_n - \ln(n + \frac{1}{2}) - \gamma = \psi(n+1) - \ln(n + \frac{1}{2}) = O(n^{-2})$, accelerating convergence to Euler's constant $\gamma$; complete-monotonicity analyses of $\psi(x + 1) - \ln(x + \alpha)$ were developed in~\cite{Alzer1997,EGP2000}. Theorem~\ref{thm:digamma} proves strict complete monotonicity of the exact second-order residual $\frac{1}{24(x+1/2)^2} - (\psi(x+1) - \ln(x + \frac{1}{2}))$ by a one-line positive power series, and pairs it with an all-$x \ge 0$ rational Pad\'e lower bound accurate to $O(x^{-6})$.
+
+\begin{theorem}[Digamma--Harmonic Complete Monotonicity and All-$x \ge 0$ $O(x^{-6})$ Pad\'e Sandwich]\label{thm:digamma}
+Let $u(x) := x + \frac{1}{2}$ for $x \ge 0$.
+\begin{enumerate}
+    \item[\textnormal{(a)}] \emph{Exact complete monotonicity via positive series kernel.} Both $\psi(x + 1) - \ln(x + \frac{1}{2})$ and its second-order upper residual
+    \begin{equation}\label{eq:digamma-cm}
+        \frac{1}{24\bigl(x + \frac{1}{2}\bigr)^2} - \left[\psi(x + 1) - \ln\!\left(x + \frac{1}{2}\right)\right] = \int_0^\infty e^{-xt}\,\frac{e^{-t/2}\bigl((t^2 - 24)\sinh(t/2) + 12t\bigr)}{48 t\sinh(t/2)}\,dt
+    \end{equation}
+    are strictly completely monotonic on $(0, \infty)$, with exact positive numerator series
+    \[
+        (t^2 - 24)\sinh(t/2) + 12t = \sum_{m=2}^\infty \frac{8(m - 1)(2m + 3)}{2^{2m+1}(2m + 1)!}\,t^{2m+1} \;>\; 0 \qquad (\forall\, t > 0).
+    \]
+
+    \item[\textnormal{(b)}] \emph{All-$x \ge 0$ $O(x^{-6})$ Pad\'e sandwich for $\psi(x+1)$ and harmonic numbers $H_n$.} For every real $x \ge 0$,
+    \begin{equation}\label{eq:digamma-pade}
+        \frac{1}{24\bigl(x + \frac{1}{2}\bigr)^2 + \frac{21}{5}} \;<\; \psi(x + 1) - \ln\!\left(x + \frac{1}{2}\right) \;<\; \frac{1}{24\bigl(x + \frac{1}{2}\bigr)^2},
+    \end{equation}
+    with exact $x = 0$ enclosure $\frac{5}{51} < \ln 2 - \gamma < \frac{1}{6}$ and asymptotic lower error $\frac{2071}{806400}(x + \frac{1}{2})^{-6} + O(x^{-8})$ as $x \to \infty$. In particular, for every integer $n \ge 0$, the $n$-th harmonic number $H_n$ obeys
+    \begin{equation}\label{eq:harmonic-pade}
+        \ln\!\left(n + \tfrac{1}{2}\right) + \gamma + \frac{1}{24\bigl(n + \tfrac{1}{2}\bigr)^2 + \frac{21}{5}} \;<\; H_n \;<\; \ln\!\left(n + \tfrac{1}{2}\right) + \gamma + \frac{1}{24\bigl(n + \tfrac{1}{2}\bigr)^2}.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} From Gauss's integral $\psi(x+1) = \int_0^\infty (\frac{e^{-t}}{t} - \frac{e^{-(x+1)t}}{1 - e^{-t}})\,dt$ and $\ln(x+\frac{1}{2}) = \int_0^\infty \frac{e^{-t} - e^{-(x+1/2)t}}{t}\,dt$, subtraction yields
+\[
+    \psi(x + 1) - \ln\!\left(x + \tfrac{1}{2}\right) = \int_0^\infty e^{-xt}\cdot e^{-t/2}\left(\frac{1}{t} - \frac{1}{2\sinh(t/2)}\right) dt.
+\]
+Because $2\sinh(t/2) > t$ for all $t > 0$, $\psi(x+1) - \ln(x+\frac{1}{2})$ is strictly CM on $(0, \infty)$. Subtracting this representation from $\frac{1}{24(x+1/2)^2} = \int_0^\infty e^{-xt}\cdot \frac{t}{24}e^{-t/2}\,dt$ produces~\eqref{eq:digamma-cm}. Expanding $\sinh(t/2) = \sum_{m=0}^\infty \frac{t^{2m+1}}{2^{2m+1}(2m+1)!}$, the $t^1$ and $t^3$ terms cancel identically, and for every $m \ge 1$ the coefficient of $t^{2m+1}$ in $(t^2 - 24)\sinh(t/2) + 12t$ equals
+\[
+    \frac{1}{2^{2m-1}(2m - 1)!} - \frac{24}{2^{2m+1}(2m + 1)!} = \frac{4(2m)(2m + 1) - 24}{2^{2m+1}(2m + 1)!} = \frac{8(m - 1)(2m + 3)}{2^{2m+1}(2m + 1)!},
+\]
+which vanishes at $m = 1$ and is strictly positive for all $m \ge 2$ (\code{digamma_upper_kernel_series_coeff_pos}). By Bernstein--Widder,~\eqref{eq:digamma-cm} is strictly CM on $(0, \infty)$.
+
+\textbf{Part (b).} The upper bound in~\eqref{eq:digamma-pade} follows immediately from Part~(a) (and at $x = 0$ by continuity). For the lower bound, set $h(x) := \psi(x + 1) - \ln(x + \frac{1}{2}) - \frac{1}{24(x+1/2)^2 + 21/5}$, which vanishes as $x \to \infty$. Substituting $y := x + 1 \ge 1$ and using $\psi(y + 1) - \psi(y) = \frac{1}{y}$, the unit step difference $S(y) := h(y - 1) - h(y)$ equals
+\[
+    S(y) = \ln\!\left(\frac{y + \frac{1}{2}}{y - \frac{1}{2}}\right) - \frac{1}{y} - \frac{1}{24\bigl(y - \frac{1}{2}\bigr)^2 + \frac{21}{5}} + \frac{1}{24\bigl(y + \frac{1}{2}\bigr)^2 + \frac{21}{5}}.
+\]
+Differentiating yields the exact rational derivative
+\[
+    S'(y) = -\frac{3313600 y^4 - 531760 y^2 + 250563}{3 y^2(2y - 1)(2y + 1)(40y^2 - 40y + 17)^2(40y^2 + 40y + 17)^2}.
+\]
+Setting $y = m + 1$ with $m \ge 0$, the numerator expands with all five coefficients strictly positive (\code{digamma_pade_lower_deriv_neg}):
+\begin{align*}
+    3313600(m + 1)^4 - 531760(m + 1)^2 + 250563
+    &= 3313600m^4 + 13254400m^3 + 19349840m^2 \\
+    &\quad + 12190880m + 3032403 \;>\; 0,
+\end{align*}
+and every denominator factor is strictly positive on $y \ge 1$. Hence $S'(y) < 0$ for all $y \ge 1$, and since $\lim_{y\to\infty} S(y) = 0$, we obtain $S(y) > 0$ for all $y \ge 1$. Telescoping $h(x) = \sum_{j=0}^\infty S(x + 1 + j) > 0$ (\code{harmonic_telescoping_step_induction}) proves the lower bound in~\eqref{eq:digamma-pade} for all $x \ge 0$. From the asymptotic series $\psi(u + \frac{1}{2}) - \ln u = \frac{1}{24u^2} - \frac{7}{960u^4} + \frac{31}{8064u^6} - O(u^{-8})$ and $\frac{1}{24u^2 + 21/5} = \frac{1}{24u^2} - \frac{7}{960u^4} + \frac{49}{38400u^6} - O(u^{-8})$, the $O(u^{-6})$ error coefficient is $\frac{31}{8064} - \frac{49}{38400} = \frac{2071}{806400}$ (\code{digamma_pade_order6_error_exact}, matching $S(y) \sim \frac{2071}{134400 y^7}$), and the positive sandwich width and $x = 0$ enclosure are verified in \code{digamma_pade_sandwich_width_pos}. Setting $x = n \in \N$ with $\psi(n+1) = H_n - \gamma$ gives~\eqref{eq:harmonic-pade}.
+\end{proof}
+
+\section{Formal Verification Traceability and Disclosure}\label{sec:verification}
+
+The standalone Lean~4.36.0 module \code{lean/SpecialFunctionMonotonicity.lean} contains 26 theorems that compile cleanly with \code{-DwarningAsError=true}, zero \code{sorry}, zero external dependencies (zero Mathlib), and depend solely on the three Lean core axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}; two theorems use zero axioms), audited one-to-one in \code{lean/AuditAxioms.lean}. Specifically, the Lean library formalizes all exact \code{Int}/\code{Nat}-scaled algebraic identities, degree-8 and degree-4 shifted-polynomial positivity certificates, Wallis step identities, factorial-spread laws, and 8 genuine structural list/$\N$-inductive certificates (6 direct + 2 via private structural inductions), while special-function evaluations, symbolic derivatives, Beta integrals, and Taylor expansions are independently verified by \code{scripts/verify_special_function_monotonicity.py} under a strict static AST zero-float audit (\code{ZERO_FLOAT_AST_CLEAN}) with 100\% dynamically computed witnesses (Table~\ref{tab:traceability}).
+
+\begin{table}[ht!]
+\centering
+\caption{Complete 1:1 traceability between manuscript theorems, the 26 Lean~4.36.0 formal theorems, and the 6 zero-float SymPy pytest checks.}
+\label{tab:traceability}
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{7.0cm} >{\raggedright\arraybackslash}p{6.5cm} @{}}
+\toprule
+\textbf{Theorem} & \textbf{Lean~4.36.0 Formal Theorems (26 total)} & \textbf{Zero-Float SymPy Checks (6 pytest)} \\
+\midrule
+Thm.~\ref{thm:gautschi} &
+\code{gautschi_sinh_power_coeff_pos},
+\code{gautschi_taylor_linear_vanish_iff},
+\code{gautschi_leading_quadratic_deficit_pos},
+\code{bernoulli_convex_power_induction},
+\code{gautschi_shift_threshold_ordering} &
+\code{verify_theorem_2_1}: symbolic hyperbolic \& AM--GM kernel identities, $t^1/t^2$ series thresholds, kernel signs across $s\in\{\frac{1}{4},\frac{1}{2},\frac{3}{4}\}$, and direct $\Gamma(x+1)/\Gamma(x+\frac{1}{2})$ sandwich. \\[2pt]
+Thm.~\ref{thm:polygamma} &
+\code{polygamma_turan_spread_identity},
+\code{polygamma_k1_alzer_wells_collapse},
+\code{polygamma_k2_collapse_identity},
+\code{chebyshev_single_crossing_list},
+\code{hankel_2x2_cauchy_schwarz_list} &
+\code{verify_theorem_3_1}: symbolic concavity of $\ln(1-e^{-u})$ and $\ln\frac{u}{1-e^{-u}}$, exact Beta zero-mean integrals, factorial spreads ($m,k\in\{1,2,3\}$), and direct $\psi_{m+k}^2/(\psi_m\psi_{m+2k})$ ratios. \\[2pt]
+Thm.~\ref{thm:binet} &
+\code{jensen_reciprocal_variance_deficit_list},
+\code{binet_basel_variance_coeff_exact},
+\code{stirling_pade_lower_d2_pos},
+\code{stirling_pade_upper_d2_pos},
+\code{stirling_pade_bounds_ordering},
+\code{bernoulli_partial_fraction_alternation_step} &
+\code{verify_theorem_4_1}: Basel variance $\frac{1}{100800}$, $\phi(t) > \frac{5}{60+t^2}$, exact degree-8 all-positive $\delta_{\mathrm{lo}}'', \delta_{\mathrm{hi}}''$ numerators, direct $\mu(x)$ checks ($x\in\{\frac{1}{2},1,2,5\}$), and Bernoulli series. \\[2pt]
+Thm.~\ref{thm:wallis} &
+\code{wallis_lower_monotone_step},
+\code{wallis_tight_upper_step_d16},
+\code{wallis_tight_lower_step_d8},
+\code{wallis_sqrt_step_and_gap_identity},
+\code{agm_one_step_sandwich_and_order4_gap} &
+\code{verify_theorem_5_1}: all 4 Wallis step identities, 5-way tier ordering ($n=0\dots 8$), symmetric $\frac{1}{1024}\varepsilon^4$ AGM half-gaps, and direct $K(k)$ bounds ($k\in\{0.1,0.5,0.9,0.99\}$) including $U_W < U_{\mathrm{AGM}}$ crossover. \\[2pt]
+Thm.~\ref{thm:digamma} &
+\code{digamma_upper_kernel_series_coeff_pos},
+\code{digamma_pade_lower_deriv_neg},
+\code{digamma_pade_order6_error_exact},
+\code{harmonic_telescoping_step_induction},
+\code{digamma_pade_sandwich_width_pos} &
+\code{verify_theorem_6_1}: upper kernel Taylor series up to $t^{15}$, exact negative shifted derivative numerator at $y=m+1$, $t^7$ step coefficient $\frac{2071}{134400}$, and direct $\psi(x+1), H_n$ checks ($x=0\dots 10$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{AI Assistance Disclosure.}
+This work was produced with the assistance of Google Antigravity, which aided in symbolic algebra exploration, adversarial testing, Lean~4 formal proof engineering, zero-float SymPy verification scripting, and LaTeX manuscript preparation. Every mathematical proof, formal Lean~4 certificate, and symbolic check has been independently verified against machine-checked compilers and test suites.
+
+\FloatBarrier
+\begin{thebibliography}{22}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\small
+
+\bibitem{Alzer1997}
+H.~Alzer,
+\textit{On some inequalities for the gamma and psi functions},
+Math.\ Comp.\ \textbf{66}(217), 373--389 (1997).
+
+\bibitem{AlzerQiu2004}
+H.~Alzer and S.-L.~Qiu,
+\textit{Monotonicity theorems and inequalities for the complete elliptic integrals},
+J.\ Comput.\ Appl.\ Math.\ \textbf{172}(2), 289--312 (2004).
+
+\bibitem{AlzerWells1998}
+H.~Alzer and J.~Wells,
+\textit{Inequalities for the polygamma functions},
+SIAM J.\ Math.\ Anal.\ \textbf{29}(6), 1459--1466 (1998).
+
+\bibitem{AAR1999}
+G.~E.~Andrews, R.~Askey, and R.~Roy,
+\textit{Special Functions},
+Encyclopedia of Mathematics and its Applications, Vol.\ 71, Cambridge University Press, Cambridge (1999).
+
+\bibitem{Bernstein1928}
+S.~Bernstein,
+\textit{Sur les fonctions absolument monotones},
+Acta Math.\ \textbf{52}, 1--66 (1928/1929).
+
+\bibitem{Binet1839}
+J.~P.~M.~Binet,
+\textit{M\'emoire sur les int\'egrales d\'efinies eul\'eriennes},
+J.\ \'Ecole Roy.\ Polytech.\ \textbf{27}, 123--343 (1839).
+
+\bibitem{BorweinBorwein1987}
+J.~M.~Borwein and P.~B.~Borwein,
+\textit{Pi and the AGM: A Study in Analytic Number Theory and Computational Complexity},
+Wiley-Interscience, New York (1987).
+
+\bibitem{BustozIsmail1986}
+J.~Bustoz and M.~E.~H.~Ismail,
+\textit{On gamma function inequalities},
+Math.\ Comp.\ \textbf{47}(176), 659--667 (1986).
+
+\bibitem{Carlson1966}
+B.~C.~Carlson,
+\textit{Some inequalities for hypergeometric functions},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{17}(1), 32--39 (1966).
+
+\bibitem{ChenQi2005}
+C.-P.~Chen and F.~Qi,
+\textit{The best bounds in Wallis' inequality},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{133}(2), 397--401 (2005).
+
+\bibitem{DeTemple1993}
+D.~W.~DeTemple,
+\textit{A quicker convergence to Euler's constant},
+Amer.\ Math.\ Monthly \textbf{100}(5), 468--470 (1993).
+
+\bibitem{EGP2000}
+N.~Elezovi\'c, C.~Giordano, and J.~Pe\v{c}ari\'c,
+\textit{The best bounds in Gautschi's inequality},
+Math.\ Inequal.\ Appl.\ \textbf{3}(2), 239--252 (2000).
+
+\bibitem{Gao2019}
+P.~Gao,
+\textit{Some completely monotonic functions involving the polygamma functions},
+J.\ Inequal.\ Appl.\ \textbf{2019}, Paper No.\ 218 (2019; arXiv:1012.0387, 2010).
+
+\bibitem{Gautschi1959}
+W.~Gautschi,
+\textit{Some elementary inequalities relating to the gamma and incomplete gamma function},
+J.\ Math.\ Phys.\ \textbf{38}, 77--81 (1959).
+
+\bibitem{Gurland1956}
+J.~Gurland,
+\textit{An inequality satisfied by the gamma function},
+Skand.\ Aktuarietidskr.\ \textbf{39}, 171--172 (1956).
+
+\bibitem{Kazarinoff1956}
+D.~K.~Kazarinoff,
+\textit{On Wallis' formula},
+Edinburgh Math.\ Notes \textbf{40}, 19--21 (1956).
+
+\bibitem{Kershaw1983}
+D.~Kershaw,
+\textit{Some extensions of W.\ Gautschi's inequalities for the gamma function},
+Math.\ Comp.\ \textbf{41}(164), 607--611 (1983).
+
+\bibitem{Qi2010}
+F.~Qi,
+\textit{Bounds for the ratio of two gamma functions},
+J.\ Inequal.\ Appl.\ \textbf{2010}, Article ID 493058, 84 pp.\ (2010).
+
+\bibitem{Robbins1955}
+H.~Robbins,
+\textit{A remark on Stirling's formula},
+Amer.\ Math.\ Monthly \textbf{62}(1), 26--29 (1955).
+
+\bibitem{SSV2012}
+R.~L.~Schilling, R.~Song, and Z.~Vondra\v{c}ek,
+\textit{Bernstein Functions: Theory and Applications}, 2nd ed.,
+De Gruyter Studies in Mathematics, Vol.\ 37, Walter de Gruyter, Berlin (2012).
+
+\bibitem{Wendel1948}
+J.~G.~Wendel,
+\textit{Note on the gamma function},
+Amer.\ Math.\ Monthly \textbf{55}(9), 563--564 (1948).
+
+\bibitem{Widder1941}
+D.~V.~Widder,
+\textit{The Laplace Transform},
+Princeton University Press, Princeton (1941).
+
+\end{thebibliography}
+
+\end{document}

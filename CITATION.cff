@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you cite this work, please cite it as below."
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+title: "Exact Special-Function Inequalities and Complete Monotonicity: Gautschi-Kershaw-Wendel Kernel Thresholds, All-Step Polygamma Turan-Hankel Laws, Binet-Stirling Variance-Deficit and Pade Envelopes, O(n^-3) Wallis-Elliptic Sandwiches, and O(x^-6) Digamma-Harmonic Bounds"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: "MIT"
+repository-code: "https://github.com/lluiseriksson/special-function-complete-monotonicity-geometry"
+keywords:
+  - complete monotonicity
+  - Gautschi-Kershaw inequality
+  - polygamma functions
+  - Stirling remainder
+  - Binet formula
+  - Wallis ratio
+  - complete elliptic integral
+  - arithmetic-geometric mean
+  - digamma function
+  - harmonic numbers
+  - Lean 4 formal verification
